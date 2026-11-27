@@ -3,39 +3,18 @@
    ============================================================ */
 
 .footer {
-  background: #111827;
+  background: linear-gradient(115deg, #0b2a23, #153d32 55%, #0c2922);
   color: var(--white);
 }
 
-/* CTA Strip */
-.footer__cta-strip {
-  background: var(--primary);
-  padding: 36px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.footer__cta-title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
-  font-weight: 700;
-  color: var(--white);
-  margin-bottom: 5px;
-}
-
-.footer__cta-sub {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.9rem;
-}
-
-/* Main */
 .footer__main {
-  padding: 64px 0 48px;
+  padding-block: var(--section-py) calc(var(--section-py) * .75);
 }
 
 .footer__grid {
   display: grid;
   grid-template-columns: 1.8fr 1fr 1fr 1.4fr;
-  gap: 48px;
+  gap: clamp(22px, 3vw, 42px);
 }
 
 /* Brand */
@@ -215,9 +194,4 @@
     grid-column: auto;
   }
 
-  .footer__cta-strip .flex-between {
-    flex-direction: column;
-    text-align: center;
-    gap: 18px;
-  }
 }

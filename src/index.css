@@ -12,11 +12,11 @@
   /* Farm Fresh Green — fresh, natural, trustworthy */
   --primary: #072214;
   --primary-dark: #04120a;
-  --primary-light: #f2f8f1;
+  --primary-light: #eef4ec;
   --primary-mid: #124a25;
 
-  /* Clean Whites */
-  --cream: #F8FAFC;
+  /* Warm Neutrals */
+  --cream: #f7f5ef;
   --white: #ffffff;
 
   /* Premium Accent Gold */
@@ -34,13 +34,13 @@
   --gray-mid: #9CA3AF;
 
   /* Borders */
-  --border: #E5E7EB;
+  --border: #e4e7dd;
   --border-green: rgba(7, 34, 20, 0.15);
 
   /* Gradients */
   --grad-green: linear-gradient(135deg, #072214 0%, #04120a 100%);
   --grad-amber: linear-gradient(135deg, #D4AF37 0%, #e6c55c 100%);
-  --grad-light: linear-gradient(180deg, #F8FAFC 0%, #f2f8f1 100%);
+  --grad-light: linear-gradient(180deg, var(--cream), var(--primary-light));
   --grad-hero: linear-gradient(
     to bottom right,
     rgba(17, 24, 39, 0.72) 0%,
@@ -54,7 +54,8 @@
   --font-body: 'Inter', sans-serif;
 
   /* Spacing */
-  --section-py: 88px;
+  --section-py: clamp(36px, 4.5vw, 64px);
+  --section-heading-gap: clamp(22px, 2.6vw, 36px);
   --container-max: 1240px;
   --container-px: 24px;
 
@@ -268,7 +269,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .section-sm {
-  padding: 56px 0;
+  padding-block: calc(var(--section-py) * .75);
 }
 
 .section-cream {
@@ -456,10 +457,6 @@ h1, h2, h3, h4, h5, h6 {
 
 /* --- 16. RESPONSIVE --- */
 @media (max-width: 1024px) {
-  :root {
-    --section-py: 64px;
-  }
-
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -467,7 +464,6 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 768px) {
   :root {
-    --section-py: 48px;
     --navbar-h: 64px;
   }
 
@@ -491,7 +487,6 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 480px) {
   :root {
     --container-px: 16px;
-    --section-py: 40px;
   }
 
   .grid-4 {

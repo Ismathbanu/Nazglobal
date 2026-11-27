@@ -1,52 +1,48 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Target, Eye, Heart, Globe, Award, Users, CheckCircle, Leaf, Handshake, Sparkles, Zap, Lightbulb, Diamond, Building2, Truck, ShoppingBasket } from 'lucide-react'
+import { Eye, Globe, Award, Users, Leaf, Handshake, Diamond, Building2, Truck, ShoppingBasket } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
-import aboutTeam from '../assets/about_team.png'
+import aboutTeam from '../assets/hero-about-v2.webp'
 import exportImg from '../assets/export_logistics.png'
 import './AboutPage.css'
 
 const values = [
-  { icon: Leaf, title: 'Quality First', desc: 'Every product is rigorously tested and quality-verified before export.' },
-  { icon: Handshake, title: 'Partnership', desc: 'We build long-term relationships, not just transactions.' },
-  { icon: Globe, title: 'Global Thinking', desc: 'Local expertise with an international mindset and reach.' },
-  { icon: Sparkles, title: 'Transparency', desc: 'Clear pricing, honest communication, reliable timelines.' },
-  { icon: Zap, title: 'Agility', desc: 'Fast response, flexible MOQs, and adaptive supply chains.' },
-  { icon: Lightbulb, title: 'Innovation', desc: 'Continuously improving packaging, logistics, and product range.' },
+  { icon: Handshake, title: 'Integrity & Transparency', desc: 'Honest and ethical business practices.' },
+  { icon: Leaf, title: 'Quality & Excellence', desc: 'High standards from sourcing to delivery.' },
+  { icon: Users, title: 'Customer Satisfaction', desc: 'Reliable service and tailored solutions.' },
+  { icon: Globe, title: 'Sustainable Growth', desc: 'Responsible sourcing and long-term partnerships.' },
 ]
 
-
-
 const timeline = [
-  { year: '2012', title: 'Founded in Kerala', desc: 'Started as a domestic spice trading business in Calicut, Kerala.' },
-  { year: '2015', title: 'First Export', desc: 'Successfully exported first container of premium spices to UAE.' },
-  { year: '2018', title: 'Malaysia Expansion', desc: 'Opened operations in Kuala Lumpur serving South East Asian markets.' },
-  { year: '2020', title: 'Private Label Launch', desc: 'Launched private labelling services for 50+ international brands.' },
-  { year: '2022', title: 'Brand Portfolio', desc: 'Launched Ajmeer Gate, Kerala Farm, and Naz Farm Fresh brands.' },
-  { year: '2024', title: 'Global Scale', desc: 'Now exporting to 25+ countries across 4 continents.' },
+  { year: '2015', title: 'Founded in India', desc: 'Started domestic spice trading operations in Chennai.' },
+  { year: '2018', title: 'First International Export', desc: 'Exported our first container of Indian spices to the UAE.' },
+  { year: '2020', title: 'Malaysia Expansion', desc: 'Expanded operations into Kuala Lumpur.' },
+  { year: '2024', title: 'Private Label Launch', desc: 'Introduced private-label and product development services, supporting 50+ brands.' },
+  { year: '2025', title: 'Brand Expansion', desc: 'Developed Azlina, Valley Organics, Naz Farm Fresh, Khalifa, Ummul and Sultan.' },
+  { year: '2026', title: 'Global Growth', desc: 'Expanded our network to 25+ countries across four continents.' },
 ]
 
 const team = [
-  { name: 'Mohammed Nazir', role: 'Founder & Managing Director', location: '📍 Calicut, India', initial: 'N' },
-  { name: 'Faisal Al Rashid', role: 'Director – UAE Operations', location: '📍 Dubai, UAE', initial: 'F' },
-  { name: 'Arjun Krishnan', role: 'Head of Exports & Logistics', location: '📍 Calicut, India', initial: 'A' },
-  { name: 'Priya Menon', role: 'Quality Assurance Manager', location: '📍 Calicut, India', initial: 'P' },
+  { name: 'Dr. Syed Sabir Bin Syed Azimullah', role: 'Founder & Managing Director', location: 'India Operations', initial: 'SS' },
+  { name: 'Nazne Begum Syed Azimullah', role: 'Director', location: 'India Operations', initial: 'NB' },
+  { name: 'Karishma Binti Syed Azimullah', role: 'Chief Financial Officer & Operations Director', location: 'Malaysia', initial: 'KS' },
+  { name: 'T. Zain Khan', role: 'Head of Exports & Logistics', location: 'Dubai', initial: 'ZK' },
 ]
 
 export default function AboutPage() {
   return (
     <PageTransition>
       {/* ===== ABOUT HERO ===== */}
-      <section className="about-page-hero">
-        <div className="about-page-hero__container">
-          <ScrollReveal className="about-page-hero__text">
+      <section className="about-page-hero photo-hero">
+        <div className="about-page-hero__container photo-hero__frame">
+          <ScrollReveal className="about-page-hero__text photo-hero__copy">
             <span className="about-page-hero__script">About Us</span>
             <h1 className="about-page-hero__title">
-              Delivering Purity,<br />
-              Quality & <span>Trust</span>
+              Connecting India’s Finest<br />
+              to the <span>World.</span>
             </h1>
             <p className="about-page-hero__desc">
-              NAZ Global Ventures Pvt Ltd is a leading export-import and general trading company from India, delivering premium quality food products to global markets with integrity and excellence.
+              We serve importers, wholesalers, distributors and retailers through reliable sourcing, quality products and dependable international trade solutions.
             </p>
             
             <div className="about-page-hero__trust">
@@ -82,9 +78,9 @@ export default function AboutPage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal className="about-page-hero__visual" delay={0.2}>
-            <img src={aboutTeam} alt="NAZ Global Products & Facility Widescreen" />
-          </ScrollReveal>
+          <div className="about-page-hero__visual photo-hero__visual">
+            <img src={aboutTeam} alt="Illustration of a modern food export facility and loading bay" fetchPriority="high" />
+          </div>
         </div>
       </section>
 
@@ -94,15 +90,15 @@ export default function AboutPage() {
           <div className="about-split">
             <ScrollReveal>
               <span className="section-label">Our Journey</span>
-              <h2 className="section-title">From A Small <span>Calicut Warehouse</span> To Global Markets</h2>
+              <h2 className="section-title">From Chennai <span>to Global Markets</span></h2>
               <p style={{ color: 'var(--gray)', lineHeight: 1.9, marginBottom: 20 }}>
-                NAZ Global Ventures Pvt Ltd was born out of a simple vision: to bring the finest food products from India's rich agricultural heartland to tables across the world. Founded in Calicut, Kerala — India's historic spice trade capital — we began our journey as a domestic trading enterprise.
+                NAZ Global Ventures Pvt. Ltd. is an international food trading and export company headquartered in Chennai, Tamil Nadu. We began as a domestic spice trader with a vision to connect India’s finest agricultural and food products with global markets.
               </p>
               <p style={{ color: 'var(--gray)', lineHeight: 1.9, marginBottom: 32 }}>
                 Today, we are a fully-fledged international food export company with offices in India, UAE, and Malaysia — serving buyers, importers, distributors, and retailers across 25+ countries on four continents.
               </p>
               <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap' }}>
-                {[{ val: '25+', lbl: 'Countries' }, { val: '500+', lbl: 'Clients' }, { val: '12+', lbl: 'Years' }].map(s => (
+                {[{ val: '25+', lbl: 'Countries' }, { val: '4', lbl: 'Continents' }, { val: '2015', lbl: 'Founded' }].map(s => (
                   <div key={s.lbl} className="about-stat">
                     <span className="about-stat__val">{s.val}</span>
                     <span className="about-stat__lbl">{s.lbl}</span>
@@ -113,7 +109,7 @@ export default function AboutPage() {
 
             <ScrollReveal delay={0.2}>
               <div className="timeline">
-                {timeline.map((t, i) => (
+                {timeline.map(t => (
                   <div key={t.year} className="timeline-item">
                     <div className="timeline-year">{t.year}</div>
                     <div className="timeline-content">
@@ -131,7 +127,7 @@ export default function AboutPage() {
       {/* Mission & Vision */}
       <section className="section section-white">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 48 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">Purpose & Direction</span>
             <h2 className="section-title">Mission &amp; <span>Vision</span></h2>
           </ScrollReveal>
@@ -140,14 +136,14 @@ export default function AboutPage() {
               <div className="mv-card">
                 <div className="mv-card__icon"><Leaf size={28} /></div>
                 <h3>Our Mission</h3>
-                <p>To provide premium quality food products with reliable supply, fair practices and world class service.</p>
+                <p>To deliver premium-quality food and agricultural products through reliable supply chains, ethical business practices and excellent customer service.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <div className="mv-card">
                 <div className="mv-card__icon"><Eye size={28} /></div>
                 <h3>Our Vision</h3>
-                <p>To be a globally recognized export brand known for quality, trust and long-term relationships.</p>
+                <p>To become a globally recognised international trading and export company, distinguished by quality, trust and lasting international partnerships.</p>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.3}>
@@ -171,7 +167,7 @@ export default function AboutPage() {
       {/* Core Values */}
       <section className="section section-light">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 48 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">What Drives Us</span>
             <h2 className="section-title">Our Core <span>Values</span></h2>
           </ScrollReveal>
@@ -277,7 +273,7 @@ export default function AboutPage() {
       {/* Team */}
       <section className="section section-white">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 48 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">The People Behind NAZ</span>
             <h2 className="section-title">Meet Our <span>Leadership</span></h2>
           </ScrollReveal>
@@ -305,7 +301,7 @@ export default function AboutPage() {
               Ready to Partner With <span style={{ color: 'var(--gold)' }}>NAZ Global?</span>
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.75)', marginBottom: 36, maxWidth: 480, margin: '0 auto 36px' }}>
-              Join 500+ satisfied importers and distributors who trust NAZ Global Ventures.
+              We work with importers, wholesalers, distributors and retailers across 25+ countries.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/contact" className="btn btn-gold btn-lg">Get a Quote</Link>

@@ -1,4 +1,7 @@
-import { Link } from 'react-router-dom'
+import { exportCatalogue, capacityNote } from '../data/exportCatalogue'
+import processedImg from '../assets/dry_chillies.png'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
@@ -8,125 +11,52 @@ import spicesImg from '../assets/spices_display.png'
 import oilsImg from '../assets/oils_natural.png'
 import fruitsImg from '../assets/fruits_vegetables.png'
 import datesImg from '../assets/dates_luxury.png'
-import productsBannerBg from '../assets/products_banner_bg.png'
+import productsBannerBg from '../assets/hero-products-port.webp'
 import { ShieldCheck, Leaf, PackageCheck } from 'lucide-react'
 import './ProductsPage.css'
 
-const categories = [
-  {
-    id: 'rice',
-    emoji: '🌾',
-    name: 'Rice',
-    desc: 'Premium aged rice varieties sourced from India\'s finest paddy fields — from aromatic long-grain basmati to traditional Kerala specialty rice.',
-    image: riceImg,
-    badgeText: 'Export Grade • Aged',
-    products: [
-      { name: 'Basmati Rice', icon: '🌾' },
-      { name: 'Jeerakasala Rice', icon: '🍚' },
-      { name: 'Ponni Rice', icon: '🍙' },
-      { name: 'Matta Rice', icon: '🟤' },
-      { name: 'Biriyani Rice', icon: '🥘' },
-    ],
-  },
-  {
-    id: 'pulses',
-    emoji: '🫘',
-    name: 'Pulses & Seeds',
-    desc: 'High-protein pulses and nutrient-rich seeds — carefully cleaned, graded, and packed for bulk export and retail distribution worldwide.',
-    image: pulsesImg,
-    badgeText: 'High Protein • Natural',
-    products: [
-      { name: 'Green Gram', icon: '🟢' },
-      { name: 'Black Gram', icon: '⚫' },
-      { name: 'Red Kidney Beans', icon: '🔴' },
-      { name: 'Chia Seeds', icon: '🌱' },
-      { name: 'Flax Seeds', icon: '🟡' },
-      { name: 'Sesame Seeds', icon: '⚪' },
-    ],
-  },
-  {
-    id: 'spices',
-    emoji: '🌶️',
-    name: 'Spices & Curry Powders',
-    desc: 'Authentic Indian spices from Kerala\'s legendary spice gardens — whole spices, ground powders, and signature curry blends for global palates.',
-    image: spicesImg,
-    badgeText: 'Organic • FSSAI',
-    products: [
-      { name: 'Whole Spices', icon: '🌿' },
-      { name: 'Curry Powders', icon: '🫙' },
-      { name: 'Dry Chilli', icon: '🌶️' },
-      { name: 'Chilli Flakes', icon: '🔥' },
-    ],
-  },
-  {
-    id: 'oils',
-    emoji: '🥥',
-    name: 'Oils & Natural Products',
-    desc: 'Cold-pressed virgin coconut oil, pure wild honey, and organic jaggery — natural, unprocessed, and rich in traditional goodness.',
-    image: oilsImg,
-    badgeText: 'Cold Pressed • Pure',
-    products: [
-      { name: 'Coconut Oil', icon: '🥥' },
-      { name: 'Honey', icon: '🍯' },
-      { name: 'Jaggery', icon: '🟫' },
-    ],
-  },
-  {
-    id: 'fruits',
-    emoji: '🍎',
-    name: 'Fruits & Vegetables',
-    desc: 'Fresh seasonal produce sourced from certified farms — premium onions, tomatoes, exotic fruits, and more for international markets.',
-    image: fruitsImg,
-    badgeText: 'Farm Fresh • Seasonal',
-    products: [
-      { name: 'Onion', icon: '🧅' },
-      { name: 'Tomato', icon: '🍅' },
-      { name: 'Potato', icon: '🥔' },
-      { name: 'Pomegranate', icon: '🫐' },
-      { name: 'Grapes', icon: '🍇' },
-      { name: 'Apples', icon: '🍎' },
-    ],
-  },
-  {
-    id: 'dates',
-    emoji: '🌴',
-    name: 'Premium Dates',
-    desc: 'World-class Saudi Arabian dates — hand-selected premium varieties for retail, gifting, and bulk export to discerning global buyers.',
-    image: datesImg,
-    badgeText: 'Grade A • Halal',
-    products: [
-      { name: 'Sukkari', icon: '✨' },
-      { name: 'Ajwa', icon: '🌙' },
-      { name: 'Mabroom', icon: '👑' },
-      { name: 'Safawi', icon: '🌑' },
-      { name: 'Sagai', icon: '🌟' },
-    ],
-  },
-]
+const images = {
+  rice: riceImg,
+  pulses: pulsesImg,
+  spices: spicesImg,
+  oils: oilsImg,
+  fruits: fruitsImg,
+  dates: datesImg,
+  nuts: pulsesImg,
+  coconut: oilsImg,
+  millets: riceImg,
+  processed: processedImg,
+}
 
 export default function ProductsPage() {
+  const { hash } = useLocation()
+
+  useEffect(() => {
+    document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
+
   return (
     <PageTransition>
       {/* ===== HERO ===== */}
-      <section className="products-page-hero">
-        <div className="products-page-hero__container">
-          <ScrollReveal className="products-page-hero__text">
+      <section className="products-page-hero photo-hero">
+        <div className="products-page-hero__container photo-hero__frame">
+          <ScrollReveal className="products-page-hero__text photo-hero__copy">
             <span className="products-page-hero__script">Premium Quality</span>
             <h1 className="products-page-hero__title">
               Our Premium<br />
               Food <span>Products</span>
             </h1>
             <p className="products-page-hero__desc">
-              A wide range of premium food products sourced from the finest farms and delivered to the world with integrity and excellence.
+              We source, supply and export agricultural commodities, food products and value-added ingredients.
             </p>
-            
+
             <div className="products-page-hero__trust">
               <div className="products-page-hero__trust-item">
                 <div className="products-page-hero__trust-icon">
                   <ShieldCheck size={16} strokeWidth={2.5} />
                 </div>
                 <div className="products-page-hero__trust-text">
-                  <h4>100% Natural</h4>
+                  <h4>Agricultural Sourcing</h4>
                   <p>Premium Quality</p>
                 </div>
               </div>
@@ -136,8 +66,8 @@ export default function ProductsPage() {
                   <Leaf size={16} strokeWidth={2.5} />
                 </div>
                 <div className="products-page-hero__trust-text">
-                  <h4>Hygienically</h4>
-                  <p>Processed</p>
+                  <h4>Quality Inspection</h4>
+                  <p>Product Grading</p>
                 </div>
               </div>
 
@@ -146,16 +76,16 @@ export default function ProductsPage() {
                   <PackageCheck size={16} strokeWidth={2.5} />
                 </div>
                 <div className="products-page-hero__trust-text">
-                  <h4>Export Grade</h4>
+                  <h4>Export Packaging</h4>
                   <p>Secure Packaging</p>
                 </div>
               </div>
             </div>
           </ScrollReveal>
 
-          <ScrollReveal className="products-page-hero__visual" delay={0.2}>
+          <div className="products-page-hero__visual photo-hero__visual">
             <img src={productsBannerBg} alt="NAZ Global Premium Products Banner" />
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -163,25 +93,33 @@ export default function ProductsPage() {
       <section className="products-compact-section">
         <div className="container">
           <div className="products-compact-grid">
-            {categories.map((cat, i) => (
-              <ScrollReveal key={cat.id} delay={i * 0.08}>
+            {exportCatalogue.map((cat, i) => (
+              <ScrollReveal key={cat.id} id={cat.id} delay={Math.min(i, 3) * 0.08}>
                 <div className="compact-category-card">
                   <div className="compact-category-card__image-wrap">
-                    <img src={cat.image} alt={cat.name} className="compact-category-card__image" />
+                    <img src={images[cat.id]} alt="" loading="lazy" className="compact-category-card__image" />
                     <div className="compact-category-card__image-overlay" />
                   </div>
                   <div className="compact-category-card__body">
                     <h3 className="compact-category-card__title">{cat.name}</h3>
-                    <p className="compact-category-card__desc">{cat.desc}</p>
-                    
-                    <div className="compact-category-card__products">
-                      {cat.products.map(p => (
-                        <span key={p.name} className="compact-product-tag">
-                          <span className="compact-product-tag__icon">{p.icon}</span>
-                          {p.name}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="compact-category-card__desc">{cat.groups[0].items[0]}</p>
+                    <details className="catalogue-specs">
+                      <summary>View catalogue specifications</summary>
+                      <dl>
+                        <dt>Origin</dt><dd>{cat.origin}</dd>
+                        <dt>Major export markets</dt><dd>{cat.markets}</dd>
+                        {cat.groups.map(group => (
+                          <div key={group.label}>
+                            <dt>{group.label}</dt>
+                            <dd><ul>{group.items.map(item => <li key={item}>{item}</li>)}</ul></dd>
+                          </div>
+                        ))}
+                        <dt>Grades</dt><dd>{cat.grades}</dd>
+                        <dt>Packaging</dt><dd>{cat.packaging}</dd>
+                        <dt>Estimated container loading</dt><dd>{cat.loading}</dd>
+                      </dl>
+                      {cat.note && <p>{cat.note}</p>}
+                    </details>
                   </div>
                   <div className="compact-category-card__footer">
                     {cat.id === 'dates' ? (
@@ -198,6 +136,7 @@ export default function ProductsPage() {
               </ScrollReveal>
             ))}
           </div>
+          <p className="catalogue-capacity-note">{capacityNote}</p>
         </div>
       </section>
 

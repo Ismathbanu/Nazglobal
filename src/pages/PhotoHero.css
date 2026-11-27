@@ -1,0 +1,93 @@
+.photo-hero {
+  --hero-top-space: clamp(44px, 4.5vw, 68px);
+  --hero-bottom-space: clamp(46px, 4.5vw, 70px);
+  position: relative;
+  isolation: isolate;
+  margin-top: max(72px, var(--navbar-h));
+  overflow: hidden;
+  background: var(--primary-dark);
+}
+
+.photo-hero .photo-hero__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  width: 100%;
+  max-width: var(--container-max);
+  min-height: clamp(410px, 34vw, 550px);
+  margin: 0 auto;
+  padding: var(--hero-top-space) var(--container-px) var(--hero-bottom-space);
+}
+
+.photo-hero .photo-hero__copy {
+  width: min(100%, 690px);
+  padding: 0;
+  background: transparent;
+}
+
+.photo-hero__copy > div:last-child {
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.75vw, 26px);
+}
+
+.photo-hero .photo-hero__visual {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.photo-hero .photo-hero__visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.photo-hero .photo-hero__visual::after,
+.photo-hero--home .hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #04150dfa 2%, #04150df2 23%, #04150daa 45%, #04150d38 68%, transparent 89%);
+  pointer-events: none;
+  content: '';
+}
+
+.photo-hero--home .hero__content {
+  padding: var(--hero-top-space) var(--container-px) calc(var(--hero-bottom-space) + 28px);
+}
+
+.photo-hero--contact {
+  min-height: 0;
+  padding: 0;
+}
+
+.photo-hero--contact .section-subtitle {
+  max-width: 48ch;
+}
+
+@media (max-width: 750px) {
+  .photo-hero {
+    --hero-top-space: 36px;
+    --hero-bottom-space: 154px;
+  }
+
+  .photo-hero .photo-hero__frame {
+    min-height: 0;
+  }
+
+  .photo-hero .photo-hero__visual,
+  .photo-hero--home .hero__bg-wrap {
+    inset: auto 0 0;
+    height: 220px;
+  }
+
+  .photo-hero .photo-hero__visual::after,
+  .photo-hero--home .hero__overlay {
+    background: linear-gradient(180deg, var(--primary-dark), #04150d68 40%, transparent 75%);
+  }
+}

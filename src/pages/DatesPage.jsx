@@ -1,10 +1,11 @@
+import { exportCatalogue } from '../data/exportCatalogue'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Star, Package, Globe, Truck, CheckCircle, Shield, Award, Leaf, ShieldCheck, Sprout } from 'lucide-react'
+import { ArrowRight, Package, Truck, CheckCircle, Award, Leaf, ShieldCheck, Sprout } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
 import datesLuxury from '../assets/dates_luxury.png'
-import datesPackaging from '../assets/dates_packaging.png'
+import datesPackaging from '../assets/hero-dates-v2.webp'
 import datesPremium from '../assets/dates_premium.png'
 import sukkariImg from '../assets/sukkari_dates.png'
 import ajwaImg from '../assets/ajwa_dates.png'
@@ -13,7 +14,6 @@ import packSafawi from '../assets/dates_pack_1.png'
 import packSagai from '../assets/dates_pack_2.png'
 import packMabroom from '../assets/dates_pack_3.png'
 import packAjwa from '../assets/dates_pack_4.png'
-import packMazafati from '../assets/dates_pack_5.png'
 import packSukkari from '../assets/sukkari_dates_box.png'
 import mazafatiBox from '../assets/mazafati_dates_box.png'
 import whyChooseUsBg from '../assets/why_choose_us_bg.png'
@@ -77,21 +77,7 @@ const dateVarieties = [
   },
 ]
 
-const importCountries = [
-  '🇦🇪 UAE', '🇲🇾 Malaysia', '🇸🇬 Singapore', '🇬🇧 United Kingdom',
-  '🇸🇦 Saudi Arabia', '🇶🇦 Qatar', '🇧🇭 Bahrain', '🇴🇲 Oman',
-  '🇩🇪 Germany', '🇨🇦 Canada', '🇦🇺 Australia', '🇰🇼 Kuwait',
-  '🇮🇩 Indonesia', '🇵🇭 Philippines', '🇿🇦 South Africa',
-]
-
-const exportSpecs = [
-  { label: 'Minimum Order', value: '100 KG per variety' },
-  { label: 'Packaging Options', value: 'Retail pouch, Gift box, Bulk carton' },
-  { label: 'Certifications', value: 'FSSAI · Halal · ISO 22000' },
-  { label: 'Lead Time', value: '7–14 business days' },
-  { label: 'Shipping', value: 'Sea & Air freight available' },
-  { label: 'Private Label', value: 'Available from 500 units' },
-]
+const datesCatalogue = exportCatalogue.find(category => category.id === 'dates')
 
 export default function DatesPage() {
   const carouselRef = useRef(null)
@@ -109,10 +95,10 @@ export default function DatesPage() {
   return (
     <PageTransition>
       {/* ===== CINEMATIC HERO ===== */}
-      <section className="dates-hero">
-        <div className="dates-hero__full-layout">
+      <section className="dates-hero photo-hero">
+        <div className="dates-hero__full-layout photo-hero__frame">
           {/* Left — text content */}
-          <ScrollReveal className="dates-hero__left">
+          <ScrollReveal className="dates-hero__left photo-hero__copy">
             <span className="dates-hero__script">Premium</span>
             <h1 className="dates-hero__title">DATES</h1>
             <p className="dates-hero__desc">
@@ -148,7 +134,7 @@ export default function DatesPage() {
           </ScrollReveal>
 
           {/* Right — full-bleed product image */}
-          <div className="dates-hero__visual">
+          <div className="dates-hero__visual photo-hero__visual">
             <img src={datesPackaging} alt="NAZ Premium Dates Packaging" />
           </div>
         </div>
@@ -169,15 +155,15 @@ export default function DatesPage() {
                 Farm Fresh, <span style={{ color: 'var(--gold)' }}>Premium Quality</span>
               </h2>
               <p className="dates-about__text">
-                Our premium dates are sourced directly from the finest orchards in Saudi Arabia's Al-Qassim and Madinah regions. Each variety is hand-selected, carefully graded, and packed under strict quality control to preserve the natural sweetness, moisture, and nutritional integrity.
+                We source premium dates from Saudi Arabia, Iran, Tunisia and other established date-producing countries.
               </p>
               <p className="dates-about__text" style={{ marginTop: 16 }}>
-                We work directly with certified farms to ensure traceability, freshness, and authenticity — making us a trusted supplier for premium retailers, gifting companies, and wholesale distributors worldwide.
+                We supply premium dates to India, Malaysia, the UAE, Singapore, Indonesia and other Asian and Gulf markets.
               </p>
               <div className="dates-about__features">
                 {[
                   'Direct farm sourcing',
-                  'Halal certified',
+                  'Buyer-specific grades',
                   'Premium graded',
                   'Export documentation',
                   'Custom packaging',
@@ -194,10 +180,25 @@ export default function DatesPage() {
         </div>
       </section>
 
+      <section className="section date-varieties-section">
+        <div className="container">
+          <h2 className="section-title">Dates <span>Export Catalogue</span></h2>
+          {datesCatalogue.groups.map(group => (
+            <div key={group.label} style={{ marginTop: 16 }}>
+              <h3>{group.label}</h3>
+              <p>{group.items.join(' ')}</p>
+            </div>
+          ))}
+          <p style={{ marginTop: 16 }}><strong>Grades</strong> {datesCatalogue.grades}</p>
+          <p><strong>Packaging</strong> {datesCatalogue.packaging}</p>
+          <p><strong>Estimated container loading</strong> {datesCatalogue.loading}</p>
+        </div>
+      </section>
+
       {/* ===== PREMIUM DATE VARIETIES ===== */}
       <section className="section date-varieties-section">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 56 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">Our Collection</span>
             <h2 className="section-title">Premium <span>Date Varieties</span></h2>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
@@ -384,7 +385,7 @@ export default function DatesPage() {
       <section className="why-choose-us-section" style={{ backgroundImage: `url(${whyChooseUsBg})` }}>
         <div className="why-choose-us-overlay" />
         <div className="container why-choose-us-container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 48 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <h2 className="why-choose-us-title">WHY CHOOSE OUR PREMIUM DATES?</h2>
           </ScrollReveal>
           
@@ -429,7 +430,7 @@ export default function DatesPage() {
       </section>
 
       {/* ===== INQUIRY CTA ===== */}
-      <section className="section dates-section" style={{ background: 'linear-gradient(180deg, #081408 0%, #050f05 100%)' }}>
+      <section className="section dates-section" style={{ background: 'var(--grad-green)' }}>
         <div className="container">
           <ScrollReveal>
             <div className="dates-cta-section">

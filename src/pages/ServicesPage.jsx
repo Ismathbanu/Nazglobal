@@ -1,17 +1,16 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, CheckCircle, Layers, Ship, Package, Truck, Tag, Globe, FileText, Shield, Award, Warehouse, Factory } from 'lucide-react'
+import { ArrowRight, CheckCircle, Ship, Package, Truck, Tag, Globe, Award, Warehouse, Factory } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
-import servicesHero from '../assets/services_hero.png'
-import servicesPackaging from '../assets/services_packaging.png'
+import servicesHero from '../assets/hero-services-v2.webp'
 import privateLabel from '../assets/private_label.png'
 import './ServicesPage.css'
 
 const stats = [
-  { icon: Factory, value: '200+', label: 'Product SKUs' },
+  { icon: Factory, value: '10', label: 'Product Categories' },
   { icon: Globe, value: '25+', label: 'Countries Served' },
-  { icon: Ship, value: '10K+', label: 'Tonnes Exported' },
-  { icon: Award, value: '12+', label: 'Years Experience' },
+  { icon: Ship, value: '4', label: 'Continents Served' },
+  { icon: Award, value: '50+', label: 'Private-Label Brands Supported' },
 ]
 
 const services = [
@@ -19,42 +18,42 @@ const services = [
     icon: Tag,
     num: '01',
     title: 'Private Labelling',
-    desc: 'Build your own food brand with our comprehensive OEM manufacturing and custom branding solutions. We handle everything from design to delivery.',
-    tags: ['OEM Manufacturing', 'Custom Branding', 'Packaging Solutions', 'Product Labelling'],
+    desc: 'Develop private-label products with retail and consumer packaging tailored to your market.',
+    tags: ['Product Development', 'Private Label Development', 'Retail & Consumer Packaging'],
   },
   {
     icon: Globe,
     num: '02',
     title: 'Import & Export Solutions',
-    desc: 'Seamless international trading services connecting Indian food products to global markets. We handle all trade complexities for you.',
-    tags: ['International Trading', 'Food Commodity Export', 'Global Distribution'],
+    desc: 'Source directly from agricultural suppliers, with quality inspection, grading, cleaning, sorting and processing.',
+    tags: ['Direct Agricultural Sourcing', 'Quality Inspection & Product Grading', 'Cleaning, Sorting & Processing'],
   },
   {
     icon: Truck,
     num: '03',
     title: 'Reliable Supply & Hassle-Free Shipping',
-    desc: 'End-to-end logistics with global container shipping, complete documentation support, and secure delivery to your doorstep.',
-    tags: ['Global Logistics', 'Container Shipping', 'Documentation Support', 'Secure Delivery'],
+    desc: 'Arrange international shipping and logistics, export documentation, and global distribution support.',
+    tags: ['International Shipping & Logistics', 'Export Documentation & Coordination', 'Global Distribution Support'],
   },
   {
     icon: Warehouse,
     num: '04',
     title: 'Bulk Food Supply',
-    desc: 'Large-volume wholesale supply for distributors, retailers, and food service companies. Consistent quality at competitive export prices.',
+    desc: 'Bulk wholesale supply for importers, wholesalers, distributors and retailers.',
     tags: ['Wholesale Supply', 'Distributor Support', 'Retail Supply Chain'],
   },
   {
     icon: Package,
     num: '05',
     title: 'Packaging & Export Solutions',
-    desc: 'Professional export-ready packaging solutions designed to protect product integrity and meet international quality standards.',
+    desc: 'Customised export packaging based on product, buyer and destination-market requirements.',
     tags: ['Export Packaging', 'Bulk Packaging', 'Premium Product Packing'],
   },
 ]
 
 const processSteps = [
   { num: '1', title: 'Inquiry & Consultation', desc: 'Share your requirements and we craft a custom solution for your market.' },
-  { num: '2', title: 'Sourcing & Production', desc: 'Premium products sourced from certified farms and processed in FSSAI facilities.' },
+  { num: '2', title: 'Sourcing & Production', desc: 'Direct agricultural sourcing, cleaning, sorting and processing.' },
   { num: '3', title: 'Quality & Packaging', desc: 'Rigorous quality checks, grading, and professional export-ready packaging.' },
   { num: '4', title: 'Shipping & Delivery', desc: 'Complete documentation, customs clearance, and reliable global shipping.' },
 ]
@@ -63,9 +62,9 @@ export default function ServicesPage() {
   return (
     <PageTransition>
       {/* ===== HERO ===== */}
-      <section className="services-page-hero">
-        <div className="services-page-hero__container">
-          <ScrollReveal className="services-page-hero__text">
+      <section className="services-page-hero photo-hero">
+        <div className="services-page-hero__container photo-hero__frame">
+          <ScrollReveal className="services-page-hero__text photo-hero__copy">
             <span className="services-page-hero__script">Our Services</span>
             <h1 className="services-page-hero__title">
               World-Class <span>Services</span><br />
@@ -108,9 +107,9 @@ export default function ServicesPage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal className="services-page-hero__visual" delay={0.2}>
+          <div className="services-page-hero__visual photo-hero__visual">
             <img src={servicesHero} alt="Premium Food Export Services" />
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -122,15 +121,15 @@ export default function ServicesPage() {
               <span className="section-label">B2B Solutions</span>
               <h2 className="section-title">Build Your Brand with Our <span>Private Labelling</span></h2>
               <p style={{ color: 'var(--gray)', lineHeight: 1.85, marginBottom: 8 }}>
-                Launch your own food brand without manufacturing investment. We handle everything — from custom formulation and packaging design to production and export-ready cartons.
+                Develop your own food brand with private-label product development, retail packaging and customised export packaging.
               </p>
               <div className="services-checklist">
                 {[
-                  'OEM manufacturing for all product categories',
+                  'Private-label product development',
                   'Custom packaging design & artwork creation',
                   'Brand identity development & label compliance',
-                  'Flexible MOQ starting from 500 units',
-                  'FSSAI, Halal & ISO certified production',
+                  'Order quantities confirmed for each product',
+                  'Destination-market requirements confirmed before shipment',
                   'Complete export documentation support',
                 ].map(item => (
                   <div key={item} className="services-check-item">
@@ -147,7 +146,7 @@ export default function ServicesPage() {
                 <div className="services-split__visual-badge">
                   <Award size={20} style={{ color: 'var(--primary)' }} />
                   <div>
-                    <strong>50+ Active Clients</strong>
+                    <strong>50+ Brands Supported</strong>
                     <span>Private Label Partners</span>
                   </div>
                 </div>
@@ -160,11 +159,11 @@ export default function ServicesPage() {
       {/* ===== SERVICE CARDS ===== */}
       <section className="section section-cream" id="services">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 56 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">What We Do</span>
             <h2 className="section-title">Our Core <span>Business Services</span></h2>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              Comprehensive food trade solutions — from sourcing and private labelling to packaging, logistics, and global distribution.
+              We support sourcing, inspection, grading, cleaning, sorting, processing, wholesale supply, packaging, private label, shipping and global distribution.
             </p>
           </ScrollReveal>
 
@@ -196,15 +195,15 @@ export default function ServicesPage() {
       {/* ===== WHY CHOOSE US ===== */}
       <section className="section section-green">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 48 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label" style={{ color: 'var(--gold)' }}>Why NAZ Global</span>
             <h2 className="section-title" style={{ color: '#fff' }}>
-              Trusted by <span style={{ color: 'var(--gold)' }}>500+ Clients</span> Worldwide
+              Serving <span style={{ color: 'var(--gold)' }}>Global Buyers</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal>
             <div className="services-stats-grid">
-              {stats.map((stat, i) => {
+              {stats.map(stat => {
                 const IconComponent = stat.icon
                 return (
                   <div key={stat.label} className="services-stat card-glass">
@@ -224,7 +223,7 @@ export default function ServicesPage() {
       {/* ===== PROCESS ===== */}
       <section className="section section-white">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 56 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">How It Works</span>
             <h2 className="section-title">Our <span>4-Step</span> Process</h2>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>

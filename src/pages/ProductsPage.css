@@ -129,7 +129,7 @@
 
 /* ---- PRODUCTS COMPACT SECTION ---- */
 .products-compact-section {
-  padding: 72px 0;
+  padding-block: var(--section-py);
   background: var(--cream);
 }
 
@@ -329,3 +329,11 @@
     text-align: left;
   }
 }
+.catalogue-specs { color: var(--gray); font-size: .86rem; }
+.catalogue-specs summary { color: var(--primary); cursor: pointer; font-weight: 700; }
+.catalogue-specs dt { margin-top: 12px; color: var(--dark); font-weight: 700; }
+.catalogue-specs dd { margin: 2px 0 0; }
+.catalogue-specs ul { padding-left: 18px; }
+.catalogue-specs p { margin-top: 12px; }
+.catalogue-capacity-note { max-width: 88ch; margin: 24px auto 0; color: var(--gray); font-size: .88rem; }
+.products-compact-grid > [id] { scroll-margin-top: calc(var(--navbar-h) + 24px); }

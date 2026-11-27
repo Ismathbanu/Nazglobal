@@ -1,53 +1,33 @@
+import { capacityNote } from '../data/exportCatalogue'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Ship, FileText, Package, CheckCircle, Truck, Shield, Globe, MapPin, Wheat, Factory } from 'lucide-react'
+import { ArrowRight, Ship, FileText, Package, CheckCircle, Truck, Globe, MapPin, Wheat, Factory } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
-import exportContainer from '../assets/export_container.png'
+import exportContainer from '../assets/hero-export-v2.webp'
 import './ExportPage.css'
 
-const exportCountries = [
-  { name: 'India', lat: 11.25, lng: 75.78, role: 'Head Office & Sourcing', type: 'office' },
-  { name: 'UAE', lat: 25.2, lng: 55.27, role: 'Regional Hub', type: 'office' },
-  { name: 'Malaysia', lat: 3.14, lng: 101.68, role: 'SE Asia Operations', type: 'office' },
-  { name: 'Saudi Arabia', lat: 24.7, lng: 46.7, role: 'Export Destination', type: 'export' },
-  { name: 'Qatar', lat: 25.3, lng: 51.5, role: 'Export Destination', type: 'export' },
-  { name: 'UK', lat: 51.5, lng: -0.12, role: 'Export Destination', type: 'export' },
-  { name: 'Singapore', lat: 1.35, lng: 103.82, role: 'Export Destination', type: 'export' },
-  { name: 'Australia', lat: -25.3, lng: 133.7, role: 'Export Destination', type: 'export' },
-  { name: 'Canada', lat: 56.13, lng: -106.35, role: 'Export Destination', type: 'export' },
-  { name: 'Bahrain', lat: 26.07, lng: 50.55, role: 'Export Destination', type: 'export' },
-  { name: 'Oman', lat: 21.47, lng: 55.97, role: 'Export Destination', type: 'export' },
-  { name: 'Germany', lat: 51.17, lng: 10.45, role: 'Export Destination', type: 'export' },
-  { name: 'Kuwait', lat: 29.37, lng: 47.98, role: 'Export Destination', type: 'export' },
-  { name: 'South Africa', lat: -30.56, lng: 22.94, role: 'Export Destination', type: 'export' },
-  { name: 'Indonesia', lat: -0.79, lng: 113.92, role: 'Export Destination', type: 'export' },
+const operationalHubs = [
+  { name: 'India', role: 'Head Office & Sourcing', description: 'Chennai, Tamil Nadu' },
+  { name: 'UAE', role: 'Regional Distribution', description: 'Al Hamriya, Dubai' },
+  { name: 'Malaysia', role: 'Southeast Asia Operations', description: 'Petaling Jaya, Selangor' },
 ]
 
 const shippingSteps = [
   { step: 1, title: 'Order Confirmation', desc: 'Receive and confirm purchase order with specifications, delivery terms, and pricing.', icon: FileText },
-  { step: 2, title: 'Sourcing & Production', desc: 'Source premium products from certified farms and process to export standards.', icon: Package },
-  { step: 3, title: 'Quality Inspection', desc: 'Third-party quality inspection, grading, and certification before dispatch.', icon: CheckCircle },
-  { step: 4, title: 'Documentation', desc: 'Prepare complete export documents — invoice, packing list, COA, phytosanitary certificate.', icon: FileText },
-  { step: 5, title: 'Container Loading', desc: 'Professional container stuffing with proper fumigation and sealing protocols.', icon: Ship },
-  { step: 6, title: 'Shipping & Delivery', desc: 'Sea/air freight dispatch with real-time tracking and customs clearance support.', icon: Truck },
-]
-
-const certifications = [
-  { name: 'FSSAI', desc: 'Food Safety & Standards Authority of India', icon: '🇮🇳' },
-  { name: 'ISO 22000', desc: 'International Food Safety Management', icon: '🌐' },
-  { name: 'APEDA', desc: 'Agricultural & Processed Food Products', icon: '🌾' },
-  { name: 'Halal', desc: 'Internationally Recognized Halal Certification', icon: '☪️' },
-  { name: 'SPICES BOARD', desc: 'Spices Board of India Registered', icon: '🌶️' },
-  { name: 'HACCP', desc: 'Hazard Analysis Critical Control Points', icon: '✅' },
+  { step: 2, title: 'Sourcing & Production', desc: 'Source agricultural products directly and coordinate cleaning, sorting and processing.', icon: Package },
+  { step: 3, title: 'Quality Inspection', desc: 'Inspect and grade products against buyer specifications before dispatch.', icon: CheckCircle },
+  { step: 4, title: 'Documentation', desc: 'Coordinate export documents and confirm destination-market certificate requirements.', icon: FileText },
+  { step: 5, title: 'Container Loading', desc: 'Plan container loading based on packing, product density and permitted payload.', icon: Ship },
+  { step: 6, title: 'Shipping & Delivery', desc: 'Coordinate international shipping and global distribution support.', icon: Truck },
 ]
 
 export default function ExportPage() {
   return (
     <PageTransition>
       {/* ===== HERO ===== */}
-      <section className="export-page-hero">
-        <div className="export-page-hero__container">
-          <ScrollReveal className="export-page-hero__text">
+      <section className="export-page-hero photo-hero">
+        <div className="export-page-hero__container photo-hero__frame">
+          <ScrollReveal className="export-page-hero__text photo-hero__copy">
             <span className="export-page-hero__script">Global Operations</span>
             <h1 className="export-page-hero__title">
               From India's Farms<br />
@@ -90,16 +70,16 @@ export default function ExportPage() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal className="export-page-hero__visual" delay={0.2}>
+          <div className="export-page-hero__visual photo-hero__visual">
             <img src={exportContainer} alt="NAZ Global Export Logistics" />
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
       {/* ===== GLOBAL NETWORK SECTION (NO MAP) ===== */}
       <section className="section section-cream" id="network">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 56 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">Our Reach</span>
             <h2 className="section-title">Our <span>Export Network</span></h2>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
@@ -113,7 +93,7 @@ export default function ExportPage() {
           </div>
           
           <div className="network-hubs-grid">
-            {exportCountries.filter(c => c.type === 'office').map((c, i) => (
+            {operationalHubs.map((c, i) => (
               <ScrollReveal key={c.name} delay={i * 0.1}>
                 <div className="hub-card">
                   <div className="hub-card__pin">
@@ -123,9 +103,7 @@ export default function ExportPage() {
                     <h4>{c.name}</h4>
                     <span className="hub-role">{c.role}</span>
                     <p className="hub-desc">
-                      {c.name === 'India' && 'Global procurement center, certified processing/sorting facility, and export logistics command.'}
-                      {c.name === 'UAE' && 'Middle East marketing headquarters and premier distribution gateway for the Gulf markets.'}
-                      {c.name === 'Malaysia' && 'Southeast Asian logistics headquarters and localized consumer packaging operations.'}
+                      {c.description}
                     </p>
                   </div>
                 </div>
@@ -142,15 +120,15 @@ export default function ExportPage() {
             {[
               {
                 region: 'Middle East & Gulf (GCC)',
-                countries: ['Saudi Arabia', 'Qatar', 'Bahrain', 'Oman', 'Kuwait', 'UAE (Dubai Hub)']
+                countries: ['UAE', 'Saudi Arabia', 'Qatar', 'Kuwait']
               },
               {
-                region: 'Asia-Pacific & Oceania',
-                countries: ['Singapore', 'Australia', 'Indonesia', 'Malaysia Hub']
+                region: 'Asia-Pacific',
+                countries: ['Malaysia', 'Singapore', 'Indonesia', 'Sri Lanka', 'Bangladesh', 'Nepal', 'China', 'Japan', 'Vietnam', 'Philippines']
               },
               {
                 region: 'Europe, Africa & Americas',
-                countries: ['United Kingdom', 'Germany', 'Canada', 'South Africa']
+                countries: ['United Kingdom', 'Netherlands', 'Spain', 'USA', 'Selected African markets']
               }
             ].map((reg, idx) => (
               <ScrollReveal key={reg.region} delay={idx * 0.1}>
@@ -179,7 +157,7 @@ export default function ExportPage() {
       {/* ===== SHIPPING PROCESS ===== */}
       <section className="section section-white">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 56 }}>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
             <span className="section-label">How We Export</span>
             <h2 className="section-title">Our <span>Export Process</span></h2>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>
@@ -206,21 +184,12 @@ export default function ExportPage() {
       {/* ===== CERTIFICATIONS ===== */}
       <section className="section section-light">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 48 }}>
-            <span className="section-label">Our Credentials</span>
-            <h2 className="section-title">Certifications & <span>Compliance</span></h2>
+          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
+            <span className="section-label">Shipment Planning</span>
+            <h2 className="section-title">Export Requirements &amp; <span>Container Capacity</span></h2>
+            <p className="section-subtitle" style={{ margin: '0 auto' }}>{capacityNote}</p>
+            <Link to="/products" className="btn btn-primary" style={{ marginTop: 20 }}>View Product Specifications</Link>
           </ScrollReveal>
-          <div className="certs-grid">
-            {certifications.map((cert, i) => (
-              <ScrollReveal key={cert.name} delay={i * 0.08}>
-                <div className="cert-card">
-                  <div className="cert-icon">{cert.icon}</div>
-                  <h3>{cert.name}</h3>
-                  <p>{cert.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -228,15 +197,15 @@ export default function ExportPage() {
       <section className="section section-green" style={{ textAlign: 'center' }}>
         <div className="container">
           <ScrollReveal>
-            <h2 className="section-title" style={{ color: '#fff', marginBottom: 48 }}>
+            <h2 className="section-title" style={{ color: '#fff', marginBottom: 'var(--section-heading-gap)' }}>
               Our <span style={{ color: 'var(--gold)' }}>Supply Chain</span> Capabilities
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24 }}>
+            <div className="grid-4">
               {[
-                { icon: Wheat, title: 'Verified Farms', desc: 'Direct partnerships with 200+ certified farms across India' },
-                { icon: Factory, title: 'Processing Units', desc: 'In-house cleaning, grading, and packaging facilities' },
-                { icon: Ship, title: 'Freight Partners', desc: 'Global sea & air freight network with competitive rates' },
-                { icon: FileText, title: 'Documentation', desc: 'Full export clearance and compliance support' },
+                { icon: Wheat, title: 'Verified Farms', desc: 'Direct agricultural sourcing from India' },
+                { icon: Factory, title: 'Processing Units', desc: 'Cleaning, quality inspection, grading and export packaging' },
+                { icon: Ship, title: 'Freight Partners', desc: 'International shipping and global distribution support' },
+                { icon: FileText, title: 'Documentation', desc: 'Export documentation and coordination' },
               ].map((s, i) => {
                 const IconComponent = s.icon;
                 return (
@@ -252,7 +221,7 @@ export default function ExportPage() {
                 );
               })}
             </div>
-            <div style={{ marginTop: 48 }}>
+            <div style={{ marginTop: 'var(--section-heading-gap)' }}>
               <Link to="/contact" className="btn btn-gold btn-lg">Start Your Export Enquiry <ArrowRight size={18} /></Link>
             </div>
           </ScrollReveal>
