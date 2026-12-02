@@ -91,7 +91,7 @@ export default function ExportPage() {
           <div className="network-hubs-title">
             <h3><span>Operational</span> Hubs &amp; Offices</h3>
           </div>
-          
+
           <div className="network-hubs-grid">
             {operationalHubs.map((c, i) => (
               <ScrollReveal key={c.name} delay={i * 0.1}>
@@ -154,32 +154,30 @@ export default function ExportPage() {
 
 
 
-      {/* ===== SHIPPING PROCESS ===== */}
-      <section className="section section-white">
+      <section className="section section-white export-process" id="export-process" aria-labelledby="export-process-title">
         <div className="container">
-          <ScrollReveal style={{ textAlign: 'center', marginBottom: 'var(--section-heading-gap)' }}>
+          <header className="export-process__heading">
             <span className="section-label">How We Export</span>
-            <h2 className="section-title">Our <span>Export Process</span></h2>
-            <p className="section-subtitle" style={{ margin: '0 auto' }}>
-              A transparent, systematic 6-step process from order to delivery — ensuring quality and compliance at every stage.
-            </p>
-          </ScrollReveal>
-          <div className="shipping-grid">
-            {shippingSteps.map(({ step, title, desc, icon: Icon }, i) => (
-              <ScrollReveal key={step} delay={i * 0.08}>
-                <div className="shipping-step">
-                  <div className="shipping-step__num">{step}</div>
-                  <div className="shipping-step__icon"><Icon size={20} /></div>
+            <h2 className="section-title" id="export-process-title">Our <span>Export Process</span></h2>
+            <p className="section-subtitle">See what happens at each stage, from order confirmation to delivery.</p>
+          </header>
+
+          <ol className="export-process__steps" aria-label="Export process steps">
+            {shippingSteps.map(({ step, title, desc, icon: Icon }) => (
+              <li className="export-process__step" key={step}>
+                <span className="export-process__chevron" aria-hidden="true">
+                  <Icon size={23} strokeWidth={1.6} />
+                </span>
+                <span className="export-process__number" aria-hidden="true">{String(step).padStart(2, '0')}</span>
+                <div className="export-process__step-copy">
                   <h3>{title}</h3>
                   <p>{desc}</p>
                 </div>
-              </ScrollReveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
-
-
 
       {/* ===== CERTIFICATIONS ===== */}
       <section className="section section-light">

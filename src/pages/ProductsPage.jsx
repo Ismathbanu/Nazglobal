@@ -1,7 +1,6 @@
 import { exportCatalogue, capacityNote } from '../data/exportCatalogue'
 import processedImg from '../assets/dry_chillies.png'
-import { useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
@@ -29,12 +28,6 @@ const images = {
 }
 
 export default function ProductsPage() {
-  const { hash } = useLocation()
-
-  useEffect(() => {
-    document.getElementById(hash.slice(1))?.scrollIntoView()
-  }, [hash])
-
   return (
     <PageTransition>
       {/* ===== HERO ===== */}

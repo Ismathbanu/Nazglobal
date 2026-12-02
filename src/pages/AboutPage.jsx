@@ -296,7 +296,6 @@ export default function AboutPage() {
       <section className="section section-green" style={{ textAlign: 'center' }}>
         <div className="container">
           <ScrollReveal>
-            <Globe size={48} color="rgba(255,255,255,0.3)" style={{ margin: '0 auto 24px' }} />
             <h2 className="section-title" style={{ color: '#fff', margin: '0 auto 16px', maxWidth: 600 }}>
               Ready to Partner With <span style={{ color: 'var(--gold)' }}>NAZ Global?</span>
             </h2>

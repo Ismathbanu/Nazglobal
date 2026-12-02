@@ -224,12 +224,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-gold {
   background: var(--gold);
-  color: var(--white);
+  color: var(--primary-dark);
   box-shadow: var(--shadow-amber);
 }
 
-.btn-gold:hover {
-  background: var(--gold-dark);
+.btn-gold:hover,
+.btn-gold:focus-visible {
+  background: var(--gold-light);
+  color: var(--primary-dark);
   transform: translateY(-1px);
   box-shadow: 0 6px 24px rgba(232, 146, 10, 0.32);
 }

@@ -1,0 +1,169 @@
+.export-presence {
+  padding-block: var(--section-py);
+  background: radial-gradient(ellipse at 36% 30%, #173c2f, #0a2118 72%);
+  color: #e0ede5;
+}
+
+.export-presence__heading { margin-bottom: var(--section-heading-gap); }
+
+.export-presence .home-section-label,
+.export-presence__heading h2 span { color: var(--gold-light); }
+
+.export-presence__heading h2 { color: #fff; }
+
+.export-presence__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+  align-items: stretch;
+}
+
+.export-presence__map {
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+  aspect-ratio: 1675 / 939;
+  width: 100%;
+  border: 1px solid #d4af3755;
+  border-radius: 18px;
+  background: #061523 url('../assets/export-map-navy.webp') center / cover no-repeat;
+}
+
+.export-presence__routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.export-presence__routes g {
+  opacity: .25;
+}
+
+.export-presence__routes g[data-highlighted='true'] {
+  opacity: 1;
+}
+
+.export-presence__route {
+  fill: none;
+  stroke: #ffd681;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-dasharray: 1 6;
+  filter: drop-shadow(0 0 3px #ffb526);
+}
+
+.export-presence__pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(23px, 3vw, 35px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #e9c974;
+  border-radius: 50%;
+  background: #142d21;
+  color: #f3cf72;
+  box-shadow: 0 0 0 4px #e9c97428;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.export-presence__pin[data-origin='true'] {
+  z-index: 1;
+  background: #f3cf72;
+  color: #142d21;
+  box-shadow: 0 0 0 6px #e9c97440, 0 0 22px #e9c97480;
+}
+
+.export-presence__pin[data-active='true'],
+.export-presence__pin:focus-visible {
+  z-index: 2;
+  background: #f3cf72;
+  color: #142d21;
+  box-shadow: 0 0 0 6px #e9c97444;
+}
+
+.export-presence__pin-label {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: #0b1e17;
+  color: #fff;
+  font-size: .72rem;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.export-presence__pin[data-active='true'] .export-presence__pin-label,
+.export-presence__pin:focus-visible .export-presence__pin-label { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .export-presence__pin[data-active='true'],
+  .export-presence__pin:focus-visible { animation: export-pin-hop .32s ease-out; }
+}
+
+@keyframes export-pin-hop {
+  50% { transform: translate(-50%, -76%); }
+}
+
+.export-presence__panel {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #6f9a8255;
+  border-radius: 18px;
+  background: #102d23;
+}
+
+.export-presence__metric { display: flex; align-items: center; gap: 10px; }
+.export-presence__metric svg, .export-presence__metric strong { color: #f3cf72; }
+.export-presence__metric strong { font-size: 1.7rem; }
+
+.export-presence__locations { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.export-presence__locations button {
+  padding: 5px 10px;
+  border: 1px solid #6f9a82a0;
+  border-radius: 999px;
+  background: transparent;
+  color: #eff7f1;
+  font: inherit;
+  font-size: .79rem;
+  cursor: pointer;
+}
+
+.export-presence__locations button[data-active='true'] {
+  border-color: #f3cf72;
+  background: #f3cf72;
+  color: #142d21;
+}
+
+.export-presence__detail {
+  min-height: 84px;
+  padding-top: 13px;
+  border-top: 1px solid #6f9a8255;
+}
+
+.export-presence__detail h3 { margin-bottom: 5px; color: #fff; font-size: 1rem; }
+.export-presence__detail p { font-size: .88rem; line-height: 1.5; }
+
+.export-presence__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  color: #f3cf72;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.export-presence__link:hover { text-decoration: underline; }
+
+@media (max-width: 740px) {
+  .export-presence__layout { grid-template-columns: minmax(0, 1fr); }
+}

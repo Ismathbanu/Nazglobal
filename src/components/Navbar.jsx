@@ -16,18 +16,15 @@ const navLinks = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuLocation, setMenuLocation] = useState(null)
   const location = useLocation()
+  const menuOpen = menuLocation === location
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [location.pathname])
 
   const isActive = (to) => location.pathname === to
 
@@ -68,8 +65,10 @@ export default function Navbar() {
           <Link to="/contact" className="navbar__cta-btn">Request Quote</Link>
           <button
             className="navbar__hamburger"
-            onClick={() => setMenuOpen(v => !v)}
+            onClick={() => setMenuLocation(menuOpen ? null : location)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -77,7 +76,7 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Drawer */}
-      <div className={`navbar__mobile${menuOpen ? ' navbar__mobile--open' : ''}`}>
+      <div id="mobile-navigation" className={`navbar__mobile${menuOpen ? ' navbar__mobile--open' : ''}`}>
         <nav>
           {navLinks.map(link => (
             <Link

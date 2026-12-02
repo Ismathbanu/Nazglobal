@@ -3,7 +3,7 @@
   --hero-bottom-space: clamp(46px, 4.5vw, 70px);
   position: relative;
   isolation: isolate;
-  margin-top: max(72px, var(--navbar-h));
+  margin-top: var(--navbar-h);
   overflow: hidden;
   background: var(--primary-dark);
 }
@@ -74,6 +74,10 @@
   .photo-hero {
     --hero-top-space: 36px;
     --hero-bottom-space: 154px;
+  }
+
+  .photo-hero--home {
+    --hero-bottom-space: 174px;
   }
 
   .photo-hero .photo-hero__frame {

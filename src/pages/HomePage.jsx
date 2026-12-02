@@ -2,10 +2,10 @@ import { brandPortfolio } from '../data/brandPortfolio'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Globe, Package, Star, ChevronLeft, ChevronRight, ShieldCheck, Leaf, Truck, Boxes, Users, MapPin, Building2, Warehouse, Network, ClipboardCheck, Factory, MessageCircle } from 'lucide-react'
+import { ArrowRight, Globe, Package, Star, ChevronLeft, ChevronRight, ShieldCheck, Leaf, Truck, Boxes, Users, ClipboardCheck, Factory, MessageCircle } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
-import heroBg from '../assets/home-export-hero.webp'
+import heroBg from '../assets/home-global-export.webp'
 import datesPremium from '../assets/dates_premium.png'
 import spices from '../assets/spices_collection.png'
 import privateLabel from '../assets/home-private-label.webp'
@@ -15,6 +15,7 @@ import pulsesImg from '../assets/pulses_seeds.png'
 import oilsImg from '../assets/oils_natural.png'
 import fruitsImg from '../assets/fruits_vegetables.png'
 import ctaArtwork from '../assets/home-partner-banner.webp'
+import ExportPresence from '../components/ExportPresence'
 import './HomePage.css'
 
 const stats = [
@@ -54,19 +55,21 @@ const testimonials = [
   { name: 'Sarah Abdullah', role: 'F&B Director, Kuala Lumpur', text: 'Premium quality spices and rice at competitive export prices. NAZ Global is our go-to Indian supplier for all food categories.', rating: 5 },
 ]
 
-const reachLocations = [
-  { icon: Building2, name: 'India', role: 'Head Office & Sourcing Hub', location: 'Chennai, Tamil Nadu' },
-  { icon: Warehouse, name: 'UAE', role: 'Regional Distribution Hub', location: 'Dubai' },
-  { icon: Network, name: 'Malaysia', role: 'Southeast Asia Operations', location: 'Petaling Jaya, Selangor' },
-  { icon: Globe, name: 'Global', role: 'Export to 25+ Countries', location: 'Worldwide Delivery' },
-]
-
 const advantages = [
   { icon: Leaf, label: 'Premium Quality', detail: 'Verified farm sourcing and quality checks before export.' },
   { icon: Boxes, label: 'Diverse Product Range', detail: 'Dates, rice, spices, pulses and more from a single supplier.' },
   { icon: Globe, label: 'Global Network', detail: 'Regional distribution and delivery to 25+ countries.' },
   { icon: ShieldCheck, label: 'Compliance & Certification', detail: 'Export documentation and packaging tailored to market requirements.' },
   { icon: Users, label: 'Reliable Partnerships', detail: 'One team to coordinate sourcing, private labelling and shipment.' },
+]
+
+const heroRoutes = [
+  'M 1583 321 Q 1520 220 1435 260',
+  'M 1583 321 Q 1690 254 1746 327',
+  'M 1583 321 Q 1410 100 1265 163',
+  'M 1583 321 Q 1642 113 1785 153',
+  'M 1583 321 Q 1210 118 1000 219',
+  'M 1583 321 Q 1479 256 1330 361',
 ]
 
 export default function HomePage() {
@@ -121,6 +124,9 @@ export default function HomePage() {
       <section className="hero photo-hero photo-hero--home" aria-labelledby="home-hero-title">
         <div className="hero__bg-wrap">
           <img src={heroBg} alt="" className="hero__bg-img" fetchPriority="high" />
+          <svg className="hero__routes" viewBox="0 0 1942 809" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+            {heroRoutes.map(path => <path className="hero__route" d={path} key={path} />)}
+          </svg>
           <div className="hero__overlay" />
         </div>
         <div className="hero__content container">
@@ -255,32 +261,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="regions-section" aria-labelledby="home-reach-title">
-        <div className="container">
-          <div className="regions-header">
-            <span className="home-section-label">Our Reach</span>
-            <h2 className="home-section-heading" id="home-reach-title">Global Export <span>Presence</span></h2>
-            <p>We export to 25+ countries across Asia, the Middle East, Africa, and Europe.</p>
-          </div>
-
-          <ul className="regions-grid">
-            {reachLocations.map(({ icon: Icon, name, role, location }) => (
-              <li className="region-card" key={name}>
-                <Icon className="region-card__icon" size={24} strokeWidth={1.5} aria-hidden="true" />
-                <h3>{name}</h3>
-                <p>{role}</p>
-                <div className="region-card__location">
-                  <MapPin size={15} aria-hidden="true" /> {location}
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <Link to="/export" className="btn about-cta-btn regions-section__link">
-            View Export Operations <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
+      <ExportPresence />
 
       <section className="home-portfolio" aria-labelledby="home-portfolio-title">
         <div className="container">
@@ -293,12 +274,11 @@ export default function HomePage() {
               <ChevronLeft size={20} aria-hidden="true" />
             </button>
             <ul className="home-portfolio__list" ref={brandTrack} tabIndex={0} aria-label="Brand portfolio slides">
-              {brandPortfolio.map(({ name, logo, image }) => (
+              {brandPortfolio.map(({ name, logo }) => (
                 <li key={name}>
                   <div className="home-portfolio__card">
-                    <img className="home-portfolio__photo" src={image} alt="" loading="lazy" />
                     <div className="home-portfolio__logo">
-                      {logo && <img src={logo} alt="" width="62" height="62" loading="lazy" />}
+                      <img src={logo} alt="" loading="lazy" />
                     </div>
                     <h3>{name}</h3>
                   </div>

@@ -11,7 +11,7 @@
   background: var(--white); /* Premium solid white background for high contrast */
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm); /* Soft shadow from the start to make the navbar clearly visible */
-  transition: var(--transition);
+  transition: box-shadow .25s ease;
 }
 
 .navbar--scrolled {
@@ -21,7 +21,7 @@
 
 /* ---- MAIN NAV ---- */
 .navbar__inner {
-  height: 72px;
+  min-height: var(--navbar-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -121,7 +121,7 @@
   align-items: center;
   padding: 8px 20px;
   background: var(--gold);
-  color: var(--white);
+  color: var(--primary-dark);
   font-family: var(--font-sub);
   font-size: 0.845rem;
   font-weight: 700;
@@ -132,7 +132,7 @@
 }
 
 .navbar__cta-btn:hover {
-  background: var(--gold-dark);
+  background: var(--gold-light);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(232, 146, 10, 0.30);
 }
@@ -157,21 +157,18 @@
 
 /* Mobile drawer */
 .navbar__mobile {
-  position: fixed;
-  top: var(--navbar-h);
+  display: none;
+  position: absolute;
+  top: 100%;
   left: 0;
   right: 0;
   background: var(--white);
   padding: 24px var(--container-px) 32px;
-  transform: translateY(-110%);
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: calc(100dvh - var(--navbar-h));
+  overflow-y: auto;
   border-bottom: 1px solid var(--border);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
   z-index: 999;
-}
-
-.navbar__mobile--open {
-  transform: translateY(0);
 }
 
 .navbar__mobile-link {
@@ -200,6 +197,10 @@
 
 /* ---- RESPONSIVE ---- */
 @media (max-width: 1200px) {
+  .navbar__mobile--open {
+    display: block;
+  }
+
   .navbar__links {
     display: none;
   }
@@ -215,10 +216,6 @@
 
 
 @media (max-width: 480px) {
-  .navbar__logo-text {
-    display: none;
-  }
-
   .navbar__logo-icon {
     width: 34px;
     height: 34px;

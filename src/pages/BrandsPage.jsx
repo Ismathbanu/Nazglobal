@@ -49,11 +49,10 @@ export default function BrandsPage() {
               <ScrollReveal key={brand.name} delay={i * 0.12}>
                 <div className="brand-overview-card">
                   <div className="brand-overview-card__visual">
-                    <img src={brand.image} alt="" loading="lazy" />
+                    <img src={brand.logo} alt="" loading="lazy" />
                   </div>
                   <div className="brand-overview-card__body">
                     <h3>{brand.name}</h3>
-                    {brand.logo && <img src={brand.logo} alt="" width="36" height="36" />}
                   </div>
                 </div>
               </ScrollReveal>
