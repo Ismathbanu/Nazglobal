@@ -443,37 +443,57 @@
 }
 
 /* ---- SUPPLY CHAIN ---- */
-.supply-card {
-  padding: 28px 22px;
+.export-capabilities {
+  scroll-margin-top: var(--navbar-h);
   text-align: center;
-  transition: var(--transition);
-  border-radius: var(--radius-lg);
 }
 
-.supply-card:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.14);
+.export-capabilities h2 {
+  color: #fff;
+}
+
+.export-capabilities h2 span {
+  color: var(--gold-light);
+}
+
+.export-capabilities__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 18px);
+  margin: var(--section-heading-gap) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.supply-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 9px;
+  padding: 15px 9px;
+}
+
+.supply-card h3 {
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1.35;
 }
 
 .supply-card__icon {
-  width: 60px;
-  height: 60px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #d4af3766;
   border-radius: 50%;
-  background: rgba(212, 175, 55, 0.1);
-  color: var(--gold);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  transition: all 0.3s ease;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: #d4af371a;
+  color: var(--gold-light);
 }
 
-.supply-card:hover .supply-card__icon {
-  background: var(--gold);
-  color: #072214;
-  transform: scale(1.08);
-  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+@media (max-width: 850px) {
+  .export-capabilities__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* ---- LOGISTICS VISUAL SPLIT ---- */

@@ -1,3 +1,4 @@
+import { isPageVisible } from '../data/pageVisibility'
 import { exportCatalogue } from '../data/exportCatalogue'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -443,7 +444,7 @@ export default function DatesPage() {
               </p>
               <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
                 <Link to="/contact" className="btn btn-gold btn-lg">Request Free Samples</Link>
-                <Link to="/services" className="btn btn-outline btn-lg">Our Services</Link>
+                {isPageVisible('/services') && <Link to="/services" className="btn btn-outline btn-lg">Our Services</Link>}
               </div>
             </div>
           </ScrollReveal>

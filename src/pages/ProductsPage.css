@@ -275,8 +275,8 @@
   border-color: rgba(232, 146, 10, 0.2);
 }
 
-.compact-category-card__btn--dates:hover {
-  background: var(--gold);
+.compact-category-card__btn--dates:is(:hover, :focus-visible) {
+  background: var(--gold-button-hover);
   color: var(--white);
   border-color: var(--gold);
 }

@@ -24,6 +24,9 @@
   --gold-light: #e6c55c;
   --gold-dark: #aa841c;
   --gold-bg: #fdfaf2;
+  --gold-button-border: #ffe4a1;
+  --gold-button-bg: linear-gradient(#ffe5a5, #dfac3d);
+  --gold-button-hover: linear-gradient(#fff0c3, #e8ba55);
 
   /* Neutrals */
   --dark: #111827;
@@ -81,12 +84,12 @@
   --transition-slow: all 0.4s ease;
 
   /* Navbar — Main Nav Only (announce bar removed) */
-  --navbar-h: 72px;
+  --navbar-h: clamp(78px, 7.6vw, 146px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
   :root {
-    --navbar-h: 72px;
+    --navbar-h: 74px;
   }
 }
 
@@ -223,14 +226,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-gold {
-  background: var(--gold);
+  border-color: var(--gold-button-border);
+  border-radius: var(--radius-full);
+  background: var(--gold-button-bg);
   color: var(--primary-dark);
   box-shadow: var(--shadow-amber);
 }
 
 .btn-gold:hover,
 .btn-gold:focus-visible {
-  background: var(--gold-light);
+  background: var(--gold-button-hover);
   color: var(--primary-dark);
   transform: translateY(-1px);
   box-shadow: 0 6px 24px rgba(232, 146, 10, 0.32);

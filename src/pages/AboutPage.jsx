@@ -84,43 +84,33 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Story */}
-      <section className="section section-cream">
-        <div className="container">
-          <div className="about-split">
-            <ScrollReveal>
-              <span className="section-label">Our Journey</span>
-              <h2 className="section-title">From Chennai <span>to Global Markets</span></h2>
-              <p style={{ color: 'var(--gray)', lineHeight: 1.9, marginBottom: 20 }}>
-                NAZ Global Ventures Pvt. Ltd. is an international food trading and export company headquartered in Chennai, Tamil Nadu. We began as a domestic spice trader with a vision to connect India’s finest agricultural and food products with global markets.
-              </p>
-              <p style={{ color: 'var(--gray)', lineHeight: 1.9, marginBottom: 32 }}>
-                Today, we are a fully-fledged international food export company with offices in India, UAE, and Malaysia — serving buyers, importers, distributors, and retailers across 25+ countries on four continents.
-              </p>
-              <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap' }}>
-                {[{ val: '25+', lbl: 'Countries' }, { val: '4', lbl: 'Continents' }, { val: '2015', lbl: 'Founded' }].map(s => (
-                  <div key={s.lbl} className="about-stat">
-                    <span className="about-stat__val">{s.val}</span>
-                    <span className="about-stat__lbl">{s.lbl}</span>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal delay={0.2}>
-              <div className="timeline">
-                {timeline.map(t => (
-                  <div key={t.year} className="timeline-item">
-                    <div className="timeline-year">{t.year}</div>
-                    <div className="timeline-content">
-                      <h4>{t.title}</h4>
-                      <p>{t.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </ScrollReveal>
+      <section className="section section-cream about-journey" aria-labelledby="about-journey-title">
+        <div className="container about-split">
+          <div className="about-journey__intro">
+            <span className="section-label">Our Journey</span>
+            <h2 className="section-title" id="about-journey-title">From Chennai <span>to Global Markets</span></h2>
+            <p>We began trading spices in Chennai in 2015. Today, NAZ Global Ventures Pvt. Ltd. supplies Indian agricultural and food products to buyers in 25+ countries across four continents.</p>
+            <p>Our operations in India, the UAE and Malaysia serve importers, wholesalers, distributors and retailers.</p>
+            <dl className="about-journey__stats">
+              {[{ val: '25+', lbl: 'Countries' }, { val: '4', lbl: 'Continents' }, { val: '2015', lbl: 'Founded' }].map(({ val, lbl }) => (
+                <div key={lbl} className="about-stat">
+                  <dt className="about-stat__lbl">{lbl}</dt>
+                  <dd className="about-stat__val">{val}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+          <ol className="timeline" aria-label="Company milestones">
+            {timeline.map(({ year, title, desc }) => (
+              <li key={year} className="timeline-item">
+                <time className="timeline-year" dateTime={year}>{year}</time>
+                <div className="timeline-content">
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

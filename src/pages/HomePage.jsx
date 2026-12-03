@@ -1,19 +1,16 @@
+import { featuredProductImages } from '../data/featuredProductImages'
+import { exportCatalogue } from '../data/exportCatalogue'
+import { isPageVisible } from '../data/pageVisibility'
 import { brandPortfolio } from '../data/brandPortfolio'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Globe, Package, Star, ChevronLeft, ChevronRight, ShieldCheck, Leaf, Truck, Boxes, Users, ClipboardCheck, Factory, MessageCircle } from 'lucide-react'
+import { ArrowRight, Building2, CircleCheck, Globe, Network, Package, Warehouse, Star, ChevronLeft, ChevronRight, ShieldCheck, Leaf, Truck, Boxes, Users, ClipboardCheck, Factory, MessageCircle } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
-import ScrollReveal from '../components/ScrollReveal'
 import heroBg from '../assets/home-global-export.webp'
 import datesPremium from '../assets/dates_premium.png'
-import spices from '../assets/spices_collection.png'
 import privateLabel from '../assets/home-private-label.webp'
 import aboutTeam from '../assets/home-export-facility.webp'
-import riceImg from '../assets/rice_collection.png'
-import pulsesImg from '../assets/pulses_seeds.png'
-import oilsImg from '../assets/oils_natural.png'
-import fruitsImg from '../assets/fruits_vegetables.png'
 import ctaArtwork from '../assets/home-partner-banner.webp'
 import ExportPresence from '../components/ExportPresence'
 import './HomePage.css'
@@ -34,20 +31,18 @@ const aboutFeatures = [
 ]
 
 const exportMarkets = [
-  { name: 'India', flag: '🇮🇳' },
-  { name: 'UAE', flag: '🇦🇪' },
-  { name: 'Malaysia', flag: '🇲🇾' },
-  { name: 'Global', detail: 'Expanding worldwide' },
+  { name: 'India', icon: Building2 },
+  { name: 'UAE', icon: Warehouse },
+  { name: 'Malaysia', icon: Network },
+  { name: 'Global', icon: Globe, detail: 'Expanding worldwide' },
 ]
 
-const productCategories = [
-  { name: 'Premium Dates', image: datesPremium, to: '/dates' },
-  { name: 'Rice', image: riceImg, to: '/products#rice' },
-  { name: 'Pulses & Seeds', image: pulsesImg, to: '/products#pulses' },
-  { name: 'Spices &\nCurry Powders', image: spices, to: '/products#spices' },
-  { name: 'Oils &\nNatural Products', image: oilsImg, to: '/products#oils' },
-  { name: 'Fruits &\nVegetables', image: fruitsImg, to: '/products#fruits' },
-]
+const homeProductImages = { ...featuredProductImages, dates: datesPremium }
+
+const visibleProductCategories = exportCatalogue
+  .filter(({ id }) => Object.hasOwn(homeProductImages, id))
+  .map(({ id, name }) => ({ name, image: homeProductImages[id], to: id === 'dates' ? '/dates' : '/products#' + id }))
+  .filter(({ to }) => isPageVisible(to))
 
 const testimonials = [
   { name: 'Ahmed Al Rashidi', role: 'Import Manager, Dubai', text: 'NAZ Global has been our trusted dates supplier for 5+ years. Exceptional quality, on-time delivery, and professional packaging every time.', rating: 5 },
@@ -165,13 +160,14 @@ export default function HomePage() {
             <img src={aboutTeam} alt="Illustration of a NAZ Global food export warehouse" loading="lazy" />
           </div>
           <div className="about-split__text">
-            <span className="home-section-label">About Us</span>
-            <h2 className="home-section-heading" id="home-about-title">
-              Connecting Markets. Delivering Quality. Building Trust.
-            </h2>
+            <h2 className="home-section-heading" id="home-about-title">About Us</h2>
             <p>
-              Headquartered in Chennai, Tamil Nadu, NAZ Global Ventures Pvt. Ltd. is an international food trading and export company serving buyers in 25+ countries across four continents, with operations in India, the UAE and Malaysia.
+              NAZ Global Ventures Pvt. Ltd. is an international food trading and export company based in Chennai, Tamil Nadu, India. We began as a domestic trader and now bring Indian agricultural and food products to buyers in 25+ countries across four continents.
             </p>
+            <p>
+              With operations in India, the UAE and Malaysia, we serve importers, wholesalers, distributors and retailers through dependable sourcing and international trade. Quality, integrity, transparency and long-term partnerships guide our work.
+            </p>
+            <p><strong>Our mission</strong> is to bring quality products from India to the world, one partnership at a time.</p>
             <Link to="/about" className="btn about-cta-btn">Know More About Us <ArrowRight size={16} /></Link>
           </div>
           <ul className="about-features">
@@ -183,43 +179,34 @@ export default function HomePage() {
       </section>
 
       {/* ===== PRODUCTS GRID ===== */}
-      <section className="section products-section">
+      <section className="section products-section" aria-labelledby="home-products-title">
         <div className="container">
           <div className="products-section__header-row">
-            <ScrollReveal className="products-section__header-left">
-              <span className="home-section-label">OUR PRODUCTS</span>
-              <h2 className="home-section-heading">
+            <div>
+              <span className="home-section-label">Our Products</span>
+              <h2 className="home-section-heading" id="home-products-title">
                 Premium Quality Products<br />
                 Sourced From The Finest Farms
               </h2>
-            </ScrollReveal>
-            <ScrollReveal className="products-section__header-right" delay={0.1}>
+            </div>
+            <div className="products-section__header-right">
               <Link to="/products" className="products-section__view-all-btn">
                 View All Products <ArrowRight size={18} />
               </Link>
-            </ScrollReveal>
+            </div>
           </div>
 
-          <div className="product-category-grid">
-            {productCategories.map((cat, i) => (
-              <ScrollReveal key={cat.name} delay={i * 0.05}>
-                <Link to={cat.to} className="product-category-card">
-                  <div className="product-category-card__image-container">
-                    <img src={cat.image} alt="" loading="lazy" className="product-category-card__image" />
-                  </div>
-                  <div className="product-category-card__content">
-                    <h3 className="product-category-card__title">
-                      {cat.name.split('\n').map((line, idx) => (
-                        <span key={idx} className="product-category-card__title-line">
-                          {line}
-                          {idx < cat.name.split('\n').length - 1 && <br />}
-                        </span>
-                      ))}
-                    </h3>
-                    <span className="product-category-card__arrow"><ArrowRight size={14} aria-hidden="true" /></span>
-                  </div>
-                </Link>
-              </ScrollReveal>
+          <div className="product-category-grid" style={{ '--product-columns': visibleProductCategories.length }}>
+            {visibleProductCategories.map(cat => (
+              <Link key={cat.to} to={cat.to} className="product-category-card">
+                <div className="product-category-card__image-container">
+                  <img src={cat.image} alt="" loading="lazy" className="product-category-card__image" />
+                </div>
+                <div className="product-category-card__content">
+                  <h3 className="product-category-card__title">{cat.name}</h3>
+                  <span className="product-category-card__arrow"><ArrowRight size={14} aria-hidden="true" /></span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -227,39 +214,41 @@ export default function HomePage() {
 
 
 
-      <section className="home-services" aria-labelledby="home-services-title">
-        <div className="container private-split">
-          <div className="private-split__text">
-            <span className="home-section-label">Our Services</span>
-            <h2 className="home-section-heading" id="home-services-title">
-              Custom Business Services for <em>Global Brands</em>
-            </h2>
-            <p>We support international buyers with sourcing, wholesale supply, private-label development, packaging and shipping.</p>
-            <ul className="private-features">
-              {['Direct Agricultural Sourcing', 'Custom Export Packaging', 'Private Labelling', 'Quality Inspection', 'Bulk Wholesale Supply', 'International Shipping'].map(feature => (
-                <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>
-              ))}
-            </ul>
-            <Link to="/services" className="btn btn-primary">Explore Services <ArrowRight size={16} /></Link>
+      {isPageVisible('/services') && (
+        <section className="home-services" aria-labelledby="home-services-title">
+          <div className="container private-split">
+            <div className="private-split__text">
+              <span className="home-section-label">Our Services</span>
+              <h2 className="home-section-heading" id="home-services-title">
+                Custom Business Services for <em>Global Brands</em>
+              </h2>
+              <p>We support international buyers with sourcing, wholesale supply, private-label development, packaging and shipping.</p>
+              <ul className="private-features">
+                {['Direct Agricultural Sourcing', 'Custom Export Packaging', 'Private Labelling', 'Quality Inspection', 'Bulk Wholesale Supply', 'International Shipping'].map(feature => (
+                  <li key={feature}><CircleCheck size={16} strokeWidth={1.8} aria-hidden="true" /><span>{feature}</span></li>
+                ))}
+              </ul>
+              <Link to="/services" className="btn btn-primary">Explore Services <ArrowRight size={16} /></Link>
+            </div>
+            <img className="private-split__visual" src={privateLabel} alt="Sample private-label rice packaging in green, blue, and orange" loading="lazy" />
+            <div className="home-services__markets">
+              <h3><Globe size={26} strokeWidth={1.5} aria-hidden="true" /> Global Export Presence</h3>
+              <p>We export to 25+ countries across Asia, the Middle East, Africa and Europe.</p>
+              <ul>
+                {exportMarkets.map(({ name, icon: Icon, detail }) => (
+                  <li key={name}>
+                    <Link to="/export">
+                      <span className="home-services__market-icon" aria-hidden="true"><Icon size={16} strokeWidth={1.7} /></span>
+                      <span>{name}{detail && <small>{detail}</small>}</span>
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <img className="private-split__visual" src={privateLabel} alt="Sample private-label rice packaging in green, blue, and orange" loading="lazy" />
-          <div className="home-services__markets">
-            <h3><Globe size={26} strokeWidth={1.5} aria-hidden="true" /> Global Export Presence</h3>
-            <p>We export to 25+ countries across Asia, the Middle East, Africa and Europe.</p>
-            <ul>
-              {exportMarkets.map(({ name, flag, detail }) => (
-                <li key={name}>
-                  <Link to="/export">
-                    <span className="home-services__market-icon" aria-hidden="true">{flag || <Globe size={23} strokeWidth={1.5} />}</span>
-                    <span>{name}{detail && <small>{detail}</small>}</span>
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <ExportPresence />
 

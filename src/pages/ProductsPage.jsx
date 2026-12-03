@@ -1,29 +1,25 @@
+import processedImg from '../assets/home-product-processed.webp'
+import milletsImg from '../assets/home-product-millets.webp'
+import coconutImg from '../assets/home-product-coconut.webp'
+import nutsImg from '../assets/home-product-nuts.webp'
+import { featuredProductImages } from '../data/featuredProductImages'
+import { isPageVisible } from '../data/pageVisibility'
 import { exportCatalogue, capacityNote } from '../data/exportCatalogue'
-import processedImg from '../assets/dry_chillies.png'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
-import riceImg from '../assets/rice_collection.png'
-import pulsesImg from '../assets/pulses_seeds.png'
-import spicesImg from '../assets/spices_display.png'
-import oilsImg from '../assets/oils_natural.png'
-import fruitsImg from '../assets/fruits_vegetables.png'
 import datesImg from '../assets/dates_luxury.png'
 import productsBannerBg from '../assets/hero-products-port.webp'
 import { ShieldCheck, Leaf, PackageCheck } from 'lucide-react'
 import './ProductsPage.css'
 
 const images = {
-  rice: riceImg,
-  pulses: pulsesImg,
-  spices: spicesImg,
-  oils: oilsImg,
-  fruits: fruitsImg,
+  ...featuredProductImages,
   dates: datesImg,
-  nuts: pulsesImg,
-  coconut: oilsImg,
-  millets: riceImg,
+  nuts: nutsImg,
+  coconut: coconutImg,
+  millets: milletsImg,
   processed: processedImg,
 }
 
@@ -86,7 +82,7 @@ export default function ProductsPage() {
       <section className="products-compact-section">
         <div className="container">
           <div className="products-compact-grid">
-            {exportCatalogue.map((cat, i) => (
+            {exportCatalogue.filter(category => category.id !== 'dates' || isPageVisible('/dates')).map((cat, i) => (
               <ScrollReveal key={cat.id} id={cat.id} delay={Math.min(i, 3) * 0.08}>
                 <div className="compact-category-card">
                   <div className="compact-category-card__image-wrap">
@@ -145,7 +141,7 @@ export default function ProductsPage() {
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/contact" className="btn btn-gold btn-lg">Request Custom Quote</Link>
-              <Link to="/services" className="btn btn-outline btn-lg">Our Services</Link>
+              {isPageVisible('/services') && <Link to="/services" className="btn btn-outline btn-lg">Our Services</Link>}
             </div>
           </ScrollReveal>
         </div>

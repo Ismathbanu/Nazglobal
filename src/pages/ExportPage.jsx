@@ -21,6 +21,19 @@ const shippingSteps = [
   { step: 6, title: 'Shipping & Delivery', desc: 'Coordinate international shipping and global distribution support.', icon: Truck },
 ]
 
+const supplyCapabilities = [
+  { icon: Wheat, title: 'Direct Agricultural Sourcing' },
+  { icon: CheckCircle, title: 'Quality Inspection & Product Grading' },
+  { icon: Factory, title: 'Cleaning, Sorting & Processing' },
+  { icon: Package, title: 'Bulk Wholesale Supply' },
+  { icon: Package, title: 'Retail & Consumer Packaging' },
+  { icon: FileText, title: 'Private Label Development' },
+  { icon: Package, title: 'Customised Export Packaging' },
+  { icon: Ship, title: 'International Shipping & Logistics' },
+  { icon: FileText, title: 'Export Documentation & Coordination' },
+  { icon: Globe, title: 'Global Distribution Support' },
+]
+
 export default function ExportPage() {
   return (
     <PageTransition>
@@ -191,38 +204,18 @@ export default function ExportPage() {
         </div>
       </section>
 
-      {/* ===== SUPPLY CHAIN ===== */}
-      <section className="section section-green" style={{ textAlign: 'center' }}>
+      <section className="section section-green export-capabilities" id="supply-export-capabilities" aria-labelledby="supply-export-title">
         <div className="container">
-          <ScrollReveal>
-            <h2 className="section-title" style={{ color: '#fff', marginBottom: 'var(--section-heading-gap)' }}>
-              Our <span style={{ color: 'var(--gold)' }}>Supply Chain</span> Capabilities
-            </h2>
-            <div className="grid-4">
-              {[
-                { icon: Wheat, title: 'Verified Farms', desc: 'Direct agricultural sourcing from India' },
-                { icon: Factory, title: 'Processing Units', desc: 'Cleaning, quality inspection, grading and export packaging' },
-                { icon: Ship, title: 'Freight Partners', desc: 'International shipping and global distribution support' },
-                { icon: FileText, title: 'Documentation', desc: 'Export documentation and coordination' },
-              ].map((s, i) => {
-                const IconComponent = s.icon;
-                return (
-                  <ScrollReveal key={s.title} delay={i * 0.1}>
-                    <div className="supply-card card-glass">
-                      <div className="supply-card__icon">
-                        <IconComponent size={26} strokeWidth={1.8} />
-                      </div>
-                      <h3 style={{ fontFamily: 'var(--font-sub)', fontSize: '1rem', fontWeight: 700, color: '#fff', marginBottom: 8 }}>{s.title}</h3>
-                      <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.6 }}>{s.desc}</p>
-                    </div>
-                  </ScrollReveal>
-                );
-              })}
-            </div>
-            <div style={{ marginTop: 'var(--section-heading-gap)' }}>
-              <Link to="/contact" className="btn btn-gold btn-lg">Start Your Export Enquiry <ArrowRight size={18} /></Link>
-            </div>
-          </ScrollReveal>
+          <h2 className="section-title" id="supply-export-title">Our Supply &amp; <span>Export Capabilities</span></h2>
+          <ul className="export-capabilities__grid">
+            {supplyCapabilities.map(({ icon: Icon, title }) => (
+              <li className="supply-card card-glass" key={title}>
+                <span className="supply-card__icon"><Icon size={22} strokeWidth={1.8} aria-hidden="true" /></span>
+                <h3>{title}</h3>
+              </li>
+            ))}
+          </ul>
+          <Link to="/contact" className="btn btn-gold btn-lg">Start Your Export Enquiry <ArrowRight size={18} /></Link>
         </div>
       </section>
     </PageTransition>
