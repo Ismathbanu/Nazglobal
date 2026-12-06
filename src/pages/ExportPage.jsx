@@ -46,7 +46,7 @@ export default function ExportPage() {
               From India's Farms<br />
               to <span>World's Tables</span>
             </h1>
-            <p className="export-page-hero__desc">
+            <p className="export-page-hero__desc photo-hero__subtitle">
               Reliable end-to-end export operations spanning sea freight, air cargo, and multimodal logistics to 25+ countries worldwide.
             </p>
 
@@ -199,7 +199,7 @@ export default function ExportPage() {
             <span className="section-label">Shipment Planning</span>
             <h2 className="section-title">Export Requirements &amp; <span>Container Capacity</span></h2>
             <p className="section-subtitle" style={{ margin: '0 auto' }}>{capacityNote}</p>
-            <Link to="/products" className="btn btn-primary" style={{ marginTop: 20 }}>View Product Specifications</Link>
+            <Link to="/products" className="btn btn-outline btn-lg export-specifications-btn">View Product Specifications</Link>
           </ScrollReveal>
         </div>
       </section>
@@ -215,7 +215,7 @@ export default function ExportPage() {
               </li>
             ))}
           </ul>
-          <Link to="/contact" className="btn btn-gold btn-lg">Start Your Export Enquiry <ArrowRight size={18} /></Link>
+          <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Start Your Export Enquiry <ArrowRight size={18} /></Link>
         </div>
       </section>
     </PageTransition>

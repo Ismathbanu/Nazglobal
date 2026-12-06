@@ -70,7 +70,7 @@ export default function ServicesPage() {
               World-Class <span>Services</span><br />
               for Food Trade
             </h1>
-            <p className="services-page-hero__desc">
+            <p className="services-page-hero__desc photo-hero__subtitle">
               From private labelling to global logistics — we provide end-to-end solutions for food import, export, and distribution across 25+ countries.
             </p>
 
@@ -138,7 +138,7 @@ export default function ServicesPage() {
                   </div>
                 ))}
               </div>
-              <Link to="/contact" className="btn btn-primary">Start Private Label Inquiry <ArrowRight size={16} /></Link>
+              <Link to="/contact#contact-form" className="btn btn-primary">Start Private Label Inquiry <ArrowRight size={16} /></Link>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <div className="services-split__visual">
@@ -257,7 +257,7 @@ export default function ServicesPage() {
                 Whether you need private labelling, bulk supply, or complete export solutions — our team is ready to help you scale globally.
               </p>
               <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-                <Link to="/contact" className="btn btn-gold btn-lg">Get Free Consultation</Link>
+                <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Get Free Consultation</Link>
                 <Link to="/products" className="btn btn-outline btn-lg">View Products</Link>
               </div>
             </div>

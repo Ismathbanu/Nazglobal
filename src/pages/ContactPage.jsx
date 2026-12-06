@@ -28,10 +28,10 @@ export default function ContactPage() {
         <div className="container page-hero-content photo-hero__frame">
           <ScrollReveal>
             <span className="section-label">Get In Touch</span>
-            <h1 className="section-title" style={{ color: '#fff', fontSize: 'clamp(2rem,5vw,3.2rem)' }}>
+            <h1 className="section-title" style={{ color: '#fff' }}>
               Let’s <span style={{ color: 'var(--gold)' }}>Build Global Connections.</span>
             </h1>
-            <p className="section-subtitle" style={{ color: 'rgba(255,255,255,0.75)' }}>
+            <p className="section-subtitle photo-hero__subtitle" style={{ color: 'rgba(255,255,255,0.75)' }}>
               For product sourcing, bulk supplies, export partnerships, distribution and private-label enquiries, connect with our team.
             </p>
           </ScrollReveal>
@@ -44,8 +44,8 @@ export default function ContactPage() {
           <div className="contact-grid">
             {/* Form */}
             <ScrollReveal>
-              <div className="contact-form-wrap">
-                <h2 className="section-title" style={{ fontSize: 'clamp(1.5rem,3vw,2rem)', marginBottom: 8 }}>
+              <div className="contact-form-wrap" id="contact-form">
+                <h2 className="section-title" style={{ marginBottom: 8 }}>
                   Send Us a <span>Message</span>
                 </h2>
                 <p style={{ color: 'var(--gray)', marginBottom: 32, fontSize: '0.9rem' }}>
@@ -110,7 +110,7 @@ export default function ContactPage() {
                     />
                     {errors.message && <span className="form-error">{errors.message.message}</span>}
                   </div>
-                  <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%', justifyContent: 'center' }}>
+                  <button type="submit" className="btn btn-gold btn-lg" style={{ width: '100%', justifyContent: 'center' }}>
                     Open Email Draft <Send size={18} />
                   </button>
                 </form>

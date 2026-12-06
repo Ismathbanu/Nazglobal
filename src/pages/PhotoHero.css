@@ -12,6 +12,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
+  justify-items: start;
+  text-align: start;
   width: 100%;
   max-width: var(--container-max);
   min-height: clamp(410px, 34vw, 550px);
@@ -21,11 +23,14 @@
 
 .photo-hero .photo-hero__copy {
   width: min(100%, 690px);
+  align-items: flex-start;
+  text-align: start;
   padding: 0;
   background: transparent;
 }
 
-.photo-hero__copy > div:last-child {
+.photo-hero .photo-hero__copy > div:last-child {
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: clamp(12px, 1.75vw, 26px);
 }
@@ -48,17 +53,12 @@
   object-position: right center;
 }
 
-.photo-hero .photo-hero__visual::after,
-.photo-hero--home .hero__overlay {
+.photo-hero .photo-hero__visual::after {
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, #04150dfa 2%, #04150df2 23%, #04150daa 45%, #04150d38 68%, transparent 89%);
   pointer-events: none;
   content: '';
-}
-
-.photo-hero--home .hero__content {
-  padding: var(--hero-top-space) var(--container-px) calc(var(--hero-bottom-space) + 28px);
 }
 
 .photo-hero--contact {
@@ -76,22 +76,32 @@
     --hero-bottom-space: 154px;
   }
 
-  .photo-hero--home {
-    --hero-bottom-space: 174px;
-  }
-
   .photo-hero .photo-hero__frame {
     min-height: 0;
   }
 
-  .photo-hero .photo-hero__visual,
-  .photo-hero--home .hero__bg-wrap {
+  .photo-hero .photo-hero__visual {
     inset: auto 0 0;
     height: 220px;
   }
 
-  .photo-hero .photo-hero__visual::after,
-  .photo-hero--home .hero__overlay {
+  .photo-hero .photo-hero__visual::after {
     background: linear-gradient(180deg, var(--primary-dark), #04150d68 40%, transparent 75%);
   }
+}
+
+/* Shared hero typography and section heading scale. */
+.photo-hero h1,
+.photo-hero--home .hero__title {
+  font-size: var(--hero-title-size);
+}
+
+.photo-hero .photo-hero__subtitle {
+  font-size: clamp(.9rem, 1.25vw, 1.08rem);
+  line-height: 1.55;
+}
+
+.home-section-heading,
+.home-partner-cta h2 {
+  font-size: var(--section-title-size);
 }

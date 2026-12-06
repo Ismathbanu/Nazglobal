@@ -7,10 +7,10 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Building2, CircleCheck, Globe, Network, Package, Warehouse, Star, ChevronLeft, ChevronRight, ShieldCheck, Leaf, Truck, Boxes, Users, ClipboardCheck, Factory, MessageCircle } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
-import heroBg from '../assets/home-global-export.webp'
+import heroBg from '../assets/home-harvest-horizons.webp'
 import datesPremium from '../assets/dates_premium.png'
 import privateLabel from '../assets/home-private-label.webp'
-import aboutTeam from '../assets/home-export-facility.webp'
+import aboutTeam from '../assets/home-warehouse-interior.webp'
 import ctaArtwork from '../assets/home-partner-banner.webp'
 import ExportPresence from '../components/ExportPresence'
 import './HomePage.css'
@@ -56,15 +56,6 @@ const advantages = [
   { icon: Globe, label: 'Global Network', detail: 'Regional distribution and delivery to 25+ countries.' },
   { icon: ShieldCheck, label: 'Compliance & Certification', detail: 'Export documentation and packaging tailored to market requirements.' },
   { icon: Users, label: 'Reliable Partnerships', detail: 'One team to coordinate sourcing, private labelling and shipment.' },
-]
-
-const heroRoutes = [
-  'M 1583 321 Q 1520 220 1435 260',
-  'M 1583 321 Q 1690 254 1746 327',
-  'M 1583 321 Q 1410 100 1265 163',
-  'M 1583 321 Q 1642 113 1785 153',
-  'M 1583 321 Q 1210 118 1000 219',
-  'M 1583 321 Q 1479 256 1330 361',
 ]
 
 export default function HomePage() {
@@ -117,25 +108,21 @@ export default function HomePage() {
   return (
     <PageTransition>
       <section className="hero photo-hero photo-hero--home" aria-labelledby="home-hero-title">
-        <div className="hero__bg-wrap">
-          <img src={heroBg} alt="" className="hero__bg-img" fetchPriority="high" />
-          <svg className="hero__routes" viewBox="0 0 1942 809" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-            {heroRoutes.map(path => <path className="hero__route" d={path} key={path} />)}
-          </svg>
-          <div className="hero__overlay" />
+        <div className="hero__bg-wrap" style={{ '--hero-art': 'url("' + heroBg + '")' }}>
+          <img src={heroBg} alt="" width="1851" height="849" className="hero__bg-img" fetchPriority="high" />
         </div>
         <div className="hero__content container">
           <span className="hero__badge">Premium Quality <span aria-hidden="true">•</span> Global Standards</span>
           <h1 className="hero__title" id="home-hero-title">
-            Connecting India’s Finest<br />
-            <em>to the World.</em>
+            Connecting India’s<br />
+            <em>Finest to the World.</em>
           </h1>
-          <p className="hero__subtitle">
+          <p className="hero__subtitle photo-hero__subtitle">
             Agricultural commodities, food products and value-added ingredients for global buyers.
           </p>
           <div className="hero__actions">
             <Link to="/products" className="btn btn-primary">Explore Products <ArrowRight size={16} /></Link>
-            <Link to="/contact" className="btn btn-outline"><MessageCircle size={16} /> Get Quote</Link>
+            <Link to="/contact#contact-form" className="btn btn-outline"><MessageCircle size={16} /> Get Quote</Link>
           </div>
         </div>
       </section>
@@ -157,7 +144,7 @@ export default function HomePage() {
       <section className="about-section" aria-labelledby="home-about-title">
         <div className="container about-container-full">
           <div className="about-split__visual">
-            <img src={aboutTeam} alt="Illustration of a NAZ Global food export warehouse" loading="lazy" />
+            <img src={aboutTeam} alt="Illustration of stocked racks inside a food export warehouse" loading="lazy" />
           </div>
           <div className="about-split__text">
             <h2 className="home-section-heading" id="home-about-title">About Us</h2>
@@ -301,7 +288,8 @@ export default function HomePage() {
           </section>
 
           <section className="home-trust__partners" aria-labelledby="home-partners-title">
-            <h2 className="home-section-label" id="home-partners-title">What Our Partners Say</h2>
+            <span className="home-section-label">What Our Partners Say</span>
+            <h2 className="home-section-heading" id="home-partners-title">Testimonial</h2>
             <div className="testimonials-wrap">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -353,10 +341,10 @@ export default function HomePage() {
           <div className="home-partner-cta__banner">
             <img src={ctaArtwork} alt="" loading="lazy" />
             <div className="home-partner-cta__content">
-              <h2 id="home-cta-title">Ready to Partner with <span>NAZ Global?</span></h2>
+              <h2 id="home-cta-title">Ready to Partner with<br /><span>NAZ Global?</span></h2>
               <p>Whether you need premium products, private labelling or complete export solutions, our team is here to support your global business.</p>
+              <Link to="/contact#contact-form" className="btn btn-primary">Get a Free Quote <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
-            <Link to="/contact" className="btn btn-primary">Get a Free Quote <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

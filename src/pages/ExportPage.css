@@ -443,6 +443,11 @@
 }
 
 /* ---- SUPPLY CHAIN ---- */
+.export-specifications-btn {
+  --outline-surface: #0b2b1e;
+  margin-top: 20px;
+}
+
 .export-capabilities {
   scroll-margin-top: var(--navbar-h);
   text-align: center;

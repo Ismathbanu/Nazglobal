@@ -3,7 +3,7 @@ import { Eye, Globe, Award, Users, Leaf, Handshake, Diamond, Building2, Truck, S
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
 import aboutTeam from '../assets/hero-about-v2.webp'
-import exportImg from '../assets/export_logistics.png'
+import exportImg from '../assets/about-export-interior.webp'
 import './AboutPage.css'
 
 const values = [
@@ -41,7 +41,7 @@ export default function AboutPage() {
               Connecting India’s Finest<br />
               to the <span>World.</span>
             </h1>
-            <p className="about-page-hero__desc">
+            <p className="about-page-hero__desc photo-hero__subtitle">
               We serve importers, wholesalers, distributors and retailers through reliable sourcing, quality products and dependable international trade solutions.
             </p>
             
@@ -186,7 +186,7 @@ export default function AboutPage() {
           <div className="why-split">
             <ScrollReveal className="why-split__img">
               <div className="why-split__image-container">
-                <img src={exportImg} alt="Export Operations" className="img-cover" />
+                <img src={exportImg} alt="Illustration of an export warehouse inventory inspection" className="img-cover" />
               </div>
             </ScrollReveal>
             <ScrollReveal delay={0.2} className="why-split__content">
@@ -293,7 +293,7 @@ export default function AboutPage() {
               We work with importers, wholesalers, distributors and retailers across 25+ countries.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/contact" className="btn btn-gold btn-lg">Get a Quote</Link>
+              <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Get a Quote</Link>
               <Link to="/products" className="btn btn-outline btn-lg">View Products</Link>
             </div>
           </ScrollReveal>

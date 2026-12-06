@@ -35,7 +35,7 @@ export default function ProductsPage() {
               Our Premium<br />
               Food <span>Products</span>
             </h1>
-            <p className="products-page-hero__desc">
+            <p className="products-page-hero__desc photo-hero__subtitle">
               We source, supply and export agricultural commodities, food products and value-added ingredients.
             </p>
 
@@ -116,7 +116,7 @@ export default function ProductsPage() {
                         Explore Collection <ArrowRight size={14} />
                       </Link>
                     ) : (
-                      <Link to="/contact" className="compact-category-card__btn">
+                      <Link to="/contact#contact-form" className="compact-category-card__btn">
                         Request Quote <ArrowRight size={14} />
                       </Link>
                     )}
@@ -140,7 +140,7 @@ export default function ProductsPage() {
               We accommodate custom grades, packaging sizes, and private label requirements for all product categories.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/contact" className="btn btn-gold btn-lg">Request Custom Quote</Link>
+              <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Request Custom Quote</Link>
               {isPageVisible('/services') && <Link to="/services" className="btn btn-outline btn-lg">Our Services</Link>}
             </div>
           </ScrollReveal>

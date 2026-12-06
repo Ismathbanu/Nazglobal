@@ -55,6 +55,8 @@
   --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
   --font-sub: 'Plus Jakarta Sans', sans-serif;
   --font-body: 'Inter', sans-serif;
+  --hero-title-size: clamp(2rem, 3.75vw, 3.35rem);
+  --section-title-size: clamp(1.5rem, 2.65vw, 2.35rem);
 
   /* Spacing */
   --section-py: clamp(36px, 4.5vw, 64px);
@@ -177,7 +179,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+  font-size: var(--section-title-size);
   font-weight: 800;
   color: var(--dark);
   line-height: 1.2;
@@ -242,15 +244,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-outline {
+  --outline-wash: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.6);
   color: var(--white);
-  background: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(var(--outline-wash), var(--outline-wash)), var(--outline-surface, transparent);
   backdrop-filter: blur(4px);
 }
 
-.btn-outline:hover {
-  background: rgba(255, 255, 255, 0.18);
+.btn-outline:is(:hover, :focus-visible) {
+  --outline-wash: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.9);
+  color: var(--white);
+  transform: translateY(-1px);
 }
 
 .btn-outline-dark {
@@ -486,9 +491,6 @@ h1, h2, h3, h4, h5, h6 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .section-title {
-    font-size: clamp(1.5rem, 5vw, 2rem);
-  }
 }
 
 @media (max-width: 480px) {

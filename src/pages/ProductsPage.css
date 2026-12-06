@@ -140,7 +140,12 @@
   margin-bottom: 28px;
 }
 
+.products-compact-grid:not(:has(details[open])) {
+  grid-auto-rows: 1fr;
+}
+
 .compact-category-card {
+  height: 100%;
   background: var(--white);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
@@ -157,7 +162,8 @@
 }
 
 .compact-category-card__image-wrap {
-  height: 170px;
+  height: clamp(196px, 17vw, 248px);
+  flex-shrink: 0;
   position: relative;
   overflow: hidden;
 }

@@ -17,7 +17,7 @@ export default function BrandsPage() {
             <h1 className="brands-page-hero__title">
               Distinct Brands.<br />One <span>Trust.</span>
             </h1>
-            <p className="brands-page-hero__desc">
+            <p className="brands-page-hero__desc photo-hero__subtitle">
               Our brand portfolio represents our commitment to quality, product identity and customer satisfaction.
             </p>
 
@@ -72,8 +72,8 @@ export default function BrandsPage() {
               We partner with established distributors, retail chains, and wholesale importers worldwide to supply our premium product range.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-              <Link to="/contact" className="btn btn-gold btn-lg">Become a Partner</Link>
-              <Link to="/contact" className="btn btn-outline btn-lg">Request Product Catalog</Link>
+              <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Become a Partner</Link>
+              <Link to="/contact#contact-form" className="btn btn-outline btn-lg">Request Product Catalog</Link>
             </div>
           </ScrollReveal>
         </div>

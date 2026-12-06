@@ -53,7 +53,7 @@ export default function Navbar() {
 
         {/* Actions */}
         <div className="navbar__actions">
-          <Link to="/contact" className="navbar__cta-btn">Request a Quote</Link>
+          <Link to="/contact#contact-form" className="navbar__cta-btn">Request a Quote</Link>
           <button
             className="navbar__hamburger"
             onClick={() => setMenuLocation(menuOpen ? null : location)}
