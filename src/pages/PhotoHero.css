@@ -101,7 +101,6 @@
   line-height: 1.55;
 }
 
-.home-section-heading,
-.home-partner-cta h2 {
+.home-section-heading {
   font-size: var(--section-title-size);
 }

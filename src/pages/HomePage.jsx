@@ -341,10 +341,10 @@ export default function HomePage() {
           <div className="home-partner-cta__banner">
             <img src={ctaArtwork} alt="" loading="lazy" />
             <div className="home-partner-cta__content">
-              <h2 id="home-cta-title">Ready to Partner with<br /><span>NAZ Global?</span></h2>
+              <h2 id="home-cta-title">Ready to Partner with <span>NAZ Global?</span></h2>
               <p>Whether you need premium products, private labelling or complete export solutions, our team is here to support your global business.</p>
-              <Link to="/contact#contact-form" className="btn btn-primary">Get a Free Quote <ArrowRight size={17} aria-hidden="true" /></Link>
             </div>
+            <Link to="/contact#contact-form" className="btn btn-primary">Get a Free Quote <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

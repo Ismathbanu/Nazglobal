@@ -456,11 +456,7 @@
 
 .section-title--left {
   text-align: left;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
   color: #072214;
-  font-weight: 700;
-  line-height: 1.25;
   margin-bottom: 12px;
 }
 
