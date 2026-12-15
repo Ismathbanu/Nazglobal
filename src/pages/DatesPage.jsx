@@ -102,36 +102,6 @@ export default function DatesPage() {
           <ScrollReveal className="dates-hero__left photo-hero__copy">
             <span className="dates-hero__script">Premium</span>
             <h1 className="dates-hero__title">DATES</h1>
-            <p className="dates-hero__desc photo-hero__subtitle">
-              Indulge in the finest quality, naturally sweet and nutritious dates sourced from the best farms and packed with care.
-            </p>
-            <div className="dates-hero__badges">
-              <div className="dates-hero__badge-item">
-                <div className="dates-hero__badge-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
-                    <path d="M9 12l2 2 4-4"/>
-                  </svg>
-                </div>
-                <div className="dates-hero__badge-text">
-                  <strong>100% Natural</strong>
-                  <span>& Premium Quality</span>
-                </div>
-              </div>
-              <div className="dates-hero__badge-item">
-                <div className="dates-hero__badge-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                    <line x1="12" y1="22.08" x2="12" y2="12"/>
-                  </svg>
-                </div>
-                <div className="dates-hero__badge-text">
-                  <strong>Carefully Packed</strong>
-                  <span>for Freshness</span>
-                </div>
-              </div>
-            </div>
           </ScrollReveal>
 
           {/* Right — full-bleed product image */}

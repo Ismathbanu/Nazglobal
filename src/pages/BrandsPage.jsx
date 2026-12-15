@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Star } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
 import { brandPortfolio } from '../data/brandPortfolio'
@@ -17,18 +16,6 @@ export default function BrandsPage() {
             <h1 className="brands-page-hero__title">
               Distinct Brands.<br />One <span>Trust.</span>
             </h1>
-            <p className="brands-page-hero__desc photo-hero__subtitle">
-              Our brand portfolio represents our commitment to quality, product identity and customer satisfaction.
-            </p>
-
-            <div className="brands-page-hero__trust">
-              {brandPortfolio.map(({ name }) => (
-                <div className="brands-page-hero__trust-item" key={name}>
-                  <div className="brands-page-hero__trust-icon"><Star size={16} aria-hidden="true" /></div>
-                  <div className="brands-page-hero__trust-text"><h4>{name}</h4></div>
-                </div>
-              ))}
-            </div>
           </ScrollReveal>
 
           <div className="brands-page-hero__visual photo-hero__visual">

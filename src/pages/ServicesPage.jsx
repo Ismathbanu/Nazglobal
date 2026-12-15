@@ -70,41 +70,6 @@ export default function ServicesPage() {
               World-Class <span>Services</span><br />
               for Food Trade
             </h1>
-            <p className="services-page-hero__desc photo-hero__subtitle">
-              From private labelling to global logistics — we provide end-to-end solutions for food import, export, and distribution across 25+ countries.
-            </p>
-
-            <div className="services-page-hero__trust">
-              <div className="services-page-hero__trust-item">
-                <div className="services-page-hero__trust-icon">
-                  <Tag size={16} strokeWidth={2.5} />
-                </div>
-                <div className="services-page-hero__trust-text">
-                  <h4>Private Labelling</h4>
-                  <p>OEM Brand Solutions</p>
-                </div>
-              </div>
-
-              <div className="services-page-hero__trust-item">
-                <div className="services-page-hero__trust-icon">
-                  <Globe size={16} strokeWidth={2.5} />
-                </div>
-                <div className="services-page-hero__trust-text">
-                  <h4>Global Logistics</h4>
-                  <p>Multimodal Shipping</p>
-                </div>
-              </div>
-
-              <div className="services-page-hero__trust-item">
-                <div className="services-page-hero__trust-icon">
-                  <CheckCircle size={16} strokeWidth={2.5} />
-                </div>
-                <div className="services-page-hero__trust-text">
-                  <h4>Reliable Supply</h4>
-                  <p>Consistent Quality</p>
-                </div>
-              </div>
-            </div>
           </ScrollReveal>
 
           <div className="services-page-hero__visual photo-hero__visual">

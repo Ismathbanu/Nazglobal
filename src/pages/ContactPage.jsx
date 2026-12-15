@@ -27,13 +27,10 @@ export default function ContactPage() {
         </div>
         <div className="container page-hero-content photo-hero__frame">
           <ScrollReveal>
-            <span className="section-label">Get In Touch</span>
-            <h1 className="section-title" style={{ color: '#fff' }}>
-              Let’s <span style={{ color: 'var(--gold)' }}>Build Global Connections.</span>
+            <span className="photo-hero__script">Get In Touch</span>
+            <h1 className="photo-hero__heading">
+              Let’s <span>Build Global Connections.</span>
             </h1>
-            <p className="section-subtitle photo-hero__subtitle" style={{ color: 'rgba(255,255,255,0.75)' }}>
-              For product sourcing, bulk supplies, export partnerships, distribution and private-label enquiries, connect with our team.
-            </p>
           </ScrollReveal>
         </div>
       </section>

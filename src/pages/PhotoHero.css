@@ -66,8 +66,17 @@
   padding: 0;
 }
 
-.photo-hero--contact .section-subtitle {
-  max-width: 48ch;
+.photo-hero--contact .photo-hero__visual img {
+  object-position: 65% 8%;
+}
+
+.photo-hero--contact .photo-hero__heading {
+  max-width: 18ch;
+  color: var(--white);
+}
+
+.photo-hero--contact .photo-hero__heading span {
+  color: #D4AF37;
 }
 
 @media (max-width: 750px) {
@@ -90,10 +99,61 @@
   }
 }
 
+.photo-hero:not(.photo-hero--home) {
+  --hero-title-size-adjustment: 2px;
+  --hero-top-space: clamp(24px, 2.5vw, 36px);
+  --hero-bottom-space: var(--hero-top-space);
+}
+
+.photo-hero:not(.photo-hero--home) .photo-hero__frame {
+  min-height: clamp(230px, 19vw, 310px);
+}
+
+@media (max-width: 750px) {
+  .photo-hero:not(.photo-hero--home) .photo-hero__visual {
+    inset: 0;
+    height: 100%;
+  }
+
+  .photo-hero:not(.photo-hero--home) .photo-hero__visual::after {
+    background: linear-gradient(90deg, #04150df5, #04150d80);
+  }
+}
+
+.photo-hero:not(.photo-hero--home) h1 {
+  margin-bottom: 0;
+}
+
 /* Shared hero typography and section heading scale. */
 .photo-hero h1,
 .photo-hero--home .hero__title {
-  font-size: var(--hero-title-size);
+  font-size: calc(var(--hero-title-size) - var(--hero-title-size-adjustment, 0px));
+}
+
+.photo-hero--home .hero__title,
+.about-page-hero .about-page-hero__title,
+.photo-hero--contact .photo-hero__heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.photo-hero__script {
+  font-family: 'Satisfy', 'Georgia', cursive;
+  font-size: 2.2rem;
+  color: #D4AF37;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 750px) {
+  .photo-hero .photo-hero__script,
+  .photo-hero .products-page-hero__script,
+  .photo-hero .brands-page-hero__script,
+  .photo-hero .export-page-hero__script {
+    font-size: 1.5rem;
+  }
 }
 
 .photo-hero .photo-hero__subtitle {

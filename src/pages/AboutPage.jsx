@@ -36,46 +36,11 @@ export default function AboutPage() {
       <section className="about-page-hero photo-hero">
         <div className="about-page-hero__container photo-hero__frame">
           <ScrollReveal className="about-page-hero__text photo-hero__copy">
-            <span className="about-page-hero__script">About Us</span>
+            <span className="photo-hero__script">About Us</span>
             <h1 className="about-page-hero__title">
-              Connecting India’s Finest<br />
-              to the <span>World.</span>
+              From Indian Farms to<br />
+              <span>Global Markets</span>
             </h1>
-            <p className="about-page-hero__desc photo-hero__subtitle">
-              We serve importers, wholesalers, distributors and retailers through reliable sourcing, quality products and dependable international trade solutions.
-            </p>
-            
-            <div className="about-page-hero__trust">
-              <div className="about-page-hero__trust-item">
-                <div className="about-page-hero__trust-icon">
-                  <Leaf size={16} strokeWidth={2.5} />
-                </div>
-                <div className="about-page-hero__trust-text">
-                  <h4>Premium Quality</h4>
-                  <p>Products</p>
-                </div>
-              </div>
-
-              <div className="about-page-hero__trust-item">
-                <div className="about-page-hero__trust-icon">
-                  <Globe size={16} strokeWidth={2.5} />
-                </div>
-                <div className="about-page-hero__trust-text">
-                  <h4>Global Reach</h4>
-                  <p>Trusted Worldwide</p>
-                </div>
-              </div>
-
-              <div className="about-page-hero__trust-item">
-                <div className="about-page-hero__trust-icon">
-                  <Handshake size={16} strokeWidth={2.5} />
-                </div>
-                <div className="about-page-hero__trust-text">
-                  <h4>Ethical Business</h4>
-                  <p>Long Term Partnership</p>
-                </div>
-              </div>
-            </div>
           </ScrollReveal>
 
           <div className="about-page-hero__visual photo-hero__visual">

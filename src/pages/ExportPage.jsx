@@ -46,41 +46,6 @@ export default function ExportPage() {
               From India's Farms<br />
               to <span>World's Tables</span>
             </h1>
-            <p className="export-page-hero__desc photo-hero__subtitle">
-              Reliable end-to-end export operations spanning sea freight, air cargo, and multimodal logistics to 25+ countries worldwide.
-            </p>
-
-            <div className="export-page-hero__trust">
-              <div className="export-page-hero__trust-item">
-                <div className="export-page-hero__trust-icon">
-                  <Ship size={16} strokeWidth={2.5} />
-                </div>
-                <div className="export-page-hero__trust-text">
-                  <h4>Sea &amp; Air Freight</h4>
-                  <p>Flexible Shipping Routes</p>
-                </div>
-              </div>
-
-              <div className="export-page-hero__trust-item">
-                <div className="export-page-hero__trust-icon">
-                  <Globe size={16} strokeWidth={2.5} />
-                </div>
-                <div className="export-page-hero__trust-text">
-                  <h4>Global Network</h4>
-                  <p>Spanning 25+ Countries</p>
-                </div>
-              </div>
-
-              <div className="export-page-hero__trust-item">
-                <div className="export-page-hero__trust-icon">
-                  <FileText size={16} strokeWidth={2.5} />
-                </div>
-                <div className="export-page-hero__trust-text">
-                  <h4>Clear Documentation</h4>
-                  <p>Complete Compliance</p>
-                </div>
-              </div>
-            </div>
           </ScrollReveal>
 
           <div className="export-page-hero__visual photo-hero__visual">

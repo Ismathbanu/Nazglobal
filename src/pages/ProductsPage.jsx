@@ -11,7 +11,6 @@ import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
 import datesImg from '../assets/dates_luxury.png'
 import productsBannerBg from '../assets/hero-products-port.webp'
-import { ShieldCheck, Leaf, PackageCheck } from 'lucide-react'
 import './ProductsPage.css'
 
 const images = {
@@ -35,41 +34,6 @@ export default function ProductsPage() {
               Our Premium<br />
               Food <span>Products</span>
             </h1>
-            <p className="products-page-hero__desc photo-hero__subtitle">
-              We source, supply and export agricultural commodities, food products and value-added ingredients.
-            </p>
-
-            <div className="products-page-hero__trust">
-              <div className="products-page-hero__trust-item">
-                <div className="products-page-hero__trust-icon">
-                  <ShieldCheck size={16} strokeWidth={2.5} />
-                </div>
-                <div className="products-page-hero__trust-text">
-                  <h4>Agricultural Sourcing</h4>
-                  <p>Premium Quality</p>
-                </div>
-              </div>
-
-              <div className="products-page-hero__trust-item">
-                <div className="products-page-hero__trust-icon">
-                  <Leaf size={16} strokeWidth={2.5} />
-                </div>
-                <div className="products-page-hero__trust-text">
-                  <h4>Quality Inspection</h4>
-                  <p>Product Grading</p>
-                </div>
-              </div>
-
-              <div className="products-page-hero__trust-item">
-                <div className="products-page-hero__trust-icon">
-                  <PackageCheck size={16} strokeWidth={2.5} />
-                </div>
-                <div className="products-page-hero__trust-text">
-                  <h4>Export Packaging</h4>
-                  <p>Secure Packaging</p>
-                </div>
-              </div>
-            </div>
           </ScrollReveal>
 
           <div className="products-page-hero__visual photo-hero__visual">
