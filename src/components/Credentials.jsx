@@ -31,11 +31,13 @@ export default function Credentials() {
   return (
     <section id="certifications" className="section credentials" aria-labelledby="credentials-title">
       <div className="container">
-        <span className="section-label">Quality &amp; Compliance</span>
-        <h2 className="section-title" id="credentials-title">Certifications, Registrations &amp; Recognitions</h2>
-        <p className="credentials__description">
-          Explore the food safety and quality standards, registrations, and industry recognitions associated with our export operations.
-        </p>
+        <header className="credentials__intro">
+          <span className="section-label">Quality &amp; Compliance</span>
+          <h2 className="section-title" id="credentials-title">Certifications, Registrations &amp; Recognitions</h2>
+          <p className="credentials__description">
+            Explore the food safety and quality standards, registrations, and industry recognitions associated with our export operations.
+          </p>
+        </header>
         <div className="home-portfolio__slider" ref={sliderRef}>
           <button type="button" className="home-portfolio__nav" onClick={() => move(-1)} aria-label="Previous credential">
             <ChevronLeft size={20} aria-hidden="true" />
