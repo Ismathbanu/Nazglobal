@@ -1,5 +1,5 @@
 .footer {
-  background: #10261b;
+  background: var(--site-chrome-bg);
   color: #e1dbcf;
 }
 

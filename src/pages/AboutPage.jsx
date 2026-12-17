@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Eye, Globe, Award, Users, Leaf, Handshake, Diamond, Building2, Truck, ShoppingBasket } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
+import Credentials from '../components/Credentials'
 import ScrollReveal from '../components/ScrollReveal'
 import aboutTeam from '../assets/hero-about-v2.webp'
 import exportImg from '../assets/about-export-interior.webp'
@@ -118,6 +119,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <Credentials />
 
       {/* Core Values */}
       <section className="section section-light">

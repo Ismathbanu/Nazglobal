@@ -7,6 +7,7 @@
 
 /* --- 1. CSS CUSTOM PROPERTIES (Design Tokens) --- */
 :root {
+  --site-chrome-bg: #10261b;
   /* === BRAND COLORS === */
 
   /* Farm Fresh Green — fresh, natural, trustworthy */
@@ -91,6 +92,7 @@
 
 @media (max-width: 1200px) {
   :root {
+  --site-chrome-bg: #10261b;
     --navbar-h: 74px;
   }
 }
@@ -476,6 +478,7 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 768px) {
   :root {
+  --site-chrome-bg: #10261b;
     --navbar-h: 64px;
   }
 
@@ -495,6 +498,7 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 480px) {
   :root {
+  --site-chrome-bg: #10261b;
     --container-px: 16px;
   }
 

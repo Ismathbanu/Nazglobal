@@ -2,12 +2,13 @@ import { featuredProductImages } from '../data/featuredProductImages'
 import { exportCatalogue } from '../data/exportCatalogue'
 import { isPageVisible } from '../data/pageVisibility'
 import { brandPortfolio } from '../data/brandPortfolio'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Building2, CircleCheck, Globe, Network, Package, Warehouse, Star, ChevronLeft, ChevronRight, ShieldCheck, Leaf, Truck, Boxes, Users, ClipboardCheck, Factory, MessageCircle } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
-import heroBg from '../assets/home-harvest-horizons.webp'
+import useLogoCarousel from '../components/useLogoCarousel'
+import heroBg from '../assets/home-export-banner.png'
 import datesPremium from '../assets/dates_premium.png'
 import privateLabel from '../assets/home-private-label.webp'
 import aboutTeam from '../assets/home-warehouse-interior.webp'
@@ -59,45 +60,7 @@ const advantages = [
 ]
 
 export default function HomePage() {
-  const brandSlider = useRef(null)
-  const brandTrack = useRef(null)
-
-  function changeBrand(direction) {
-    const track = brandTrack.current
-    const [first, second] = track.children
-    const step = second.offsetLeft - first.offsetLeft
-    const end = track.scrollWidth - track.clientWidth
-
-    if (direction > 0 && track.scrollLeft >= end - 1) {
-      track.scrollTo({ left: 0 })
-    } else if (direction < 0 && track.scrollLeft <= 1) {
-      track.scrollTo({ left: end })
-    } else {
-      track.scrollBy({ left: direction * step })
-    }
-  }
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const slider = brandSlider.current
-    let visible = false
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-    })
-    observer.observe(slider)
-
-    const timer = window.setInterval(() => {
-      if (visible && !document.hidden && !slider.matches(':hover, :focus-within')) {
-        changeBrand(1)
-      }
-    }, 3500)
-
-    return () => {
-      observer.disconnect()
-      window.clearInterval(timer)
-    }
-  }, [])
+  const { sliderRef: brandSlider, trackRef: brandTrack, move: changeBrand } = useLogoCarousel()
 
   const [testIdx, setTestIdx] = useState(0)
   useEffect(() => {
@@ -108,8 +71,8 @@ export default function HomePage() {
   return (
     <PageTransition>
       <section className="hero photo-hero photo-hero--home" aria-labelledby="home-hero-title">
-        <div className="hero__bg-wrap" style={{ '--hero-art': 'url("' + heroBg + '")' }}>
-          <img src={heroBg} alt="" width="1851" height="849" className="hero__bg-img" fetchPriority="high" />
+        <div className="hero__bg-wrap">
+          <img src={heroBg} alt="" width="1850" height="850" className="hero__bg-img" fetchPriority="high" />
         </div>
         <div className="hero__content container">
           <span className="hero__badge">Premium Quality <span aria-hidden="true">•</span> Global Standards</span>

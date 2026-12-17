@@ -8,26 +8,26 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background: #000;
+  background: var(--site-chrome-bg);
   border-bottom: 1px solid #ffffff18;
   box-shadow: var(--shadow-sm); /* Soft shadow from the start to make the navbar clearly visible */
   transition: box-shadow .25s ease;
 }
 
 .navbar--scrolled {
-  background: #000;
+  background: var(--site-chrome-bg);
   box-shadow: 0 5px 20px #0006; /* Stronger shadow on scroll */
 }
 
 /* ---- MAIN NAV ---- */
 .navbar .navbar__inner {
   min-height: var(--navbar-h);
-  max-width: 1460px;
+  max-width: 1400px;
   width: calc(100% - 2 * var(--container-px));
   padding-inline: clamp(16px, 2.3vw, 42px);
   gap: clamp(14px, 2vw, 30px);
   border-radius: clamp(24px, 4.5vw, 64px);
-  background: #080808;
+  background: var(--site-chrome-bg);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -145,7 +145,7 @@
   top: 100%;
   left: 0;
   right: 0;
-  background: #0a0a0a;
+  background: var(--site-chrome-bg);
   padding: 24px var(--container-px) 32px;
   max-height: calc(100dvh - var(--navbar-h));
   overflow-y: auto;
