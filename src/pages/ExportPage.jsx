@@ -180,7 +180,7 @@ export default function ExportPage() {
               </li>
             ))}
           </ul>
-          <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Start Your Export Enquiry <ArrowRight size={18} /></Link>
+          <Link to="/contact-us#contact-form" className="btn btn-gold btn-lg">Start Your Export Enquiry <ArrowRight size={18} /></Link>
         </div>
       </section>
     </PageTransition>

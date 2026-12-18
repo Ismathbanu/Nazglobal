@@ -1,21 +1,52 @@
+import { useState } from 'react'
+import { exportCatalogue } from '../data/exportCatalogue'
 import { offices, enquiryEmail } from '../data/company'
 import contactHeroImage from '../assets/hero-contact-v2.webp'
 import { useForm } from 'react-hook-form'
-import { Phone, Mail, MapPin, Send } from 'lucide-react'
+import { Phone, Mail, MapPin, ArrowRight } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
 import './ContactPage.css'
 
 export default function ContactPage() {
-  const { register, handleSubmit, formState: { errors } } = useForm()
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm()
+  const [submission, setSubmission] = useState(null)
 
-  const onSubmit = ({ name, company, email, phone, country, type, message }) => {
-    const subject = type || 'Export enquiry'
-    const details = [
-      ['Name', name], ['Company', company], ['Email', email], ['Phone', phone], ['Country', country],
-    ].filter(([, value]) => value).map(([label, value]) => label + ': ' + value)
-    const body = [...details, '', message].join('\n')
-    window.location.assign('mailto:' + enquiryEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body))
+  const onSubmit = async ({ name, company, email, phone, country, productCategory, quantity, message, _gotcha }) => {
+    setSubmission(null)
+
+    try {
+      const response = await fetch('https://simply-email.majesticuser.workers.dev/f/sf_wdcj2jjxthch564t', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name,
+          company_name: company,
+          email,
+          phone,
+          country,
+          product_category: productCategory,
+          required_quantity: quantity,
+          message,
+          _gotcha,
+        }),
+      })
+      const data = await response.json()
+
+      if (!response.ok || data.ok !== true) {
+        setSubmission({
+          ok: false,
+          message: [data.message, ...(Array.isArray(data.errors) ? data.errors : [])].filter(Boolean).join(' ')
+            || 'Your enquiry could not be sent. Please try again.',
+        })
+        return
+      }
+
+      reset()
+      setSubmission({ ok: true, message: data.message || 'Your enquiry was sent successfully.' })
+    } catch {
+      setSubmission({ ok: false, message: 'We could not confirm your enquiry was sent. Please try again or email us directly.' })
+    }
   }
 
   return (
@@ -43,73 +74,133 @@ export default function ContactPage() {
             <ScrollReveal>
               <div className="contact-form-wrap" id="contact-form">
                 <h2 className="section-title" style={{ marginBottom: 8 }}>
-                  Send Us a <span>Message</span>
+                  Send an <span>Enquiry</span>
                 </h2>
                 <p style={{ color: 'var(--gray)', marginBottom: 32, fontSize: '0.9rem' }}>
-                  Fill in your enquiry to open a draft in your email app.
+                  Tell us what you need and our team will get back to you.
                 </p>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="contact-form">
                   <div className="contact-form__row">
                     <div className="contact-form__field">
-                      <label>Full Name *</label>
+                      <label htmlFor="enquiry-name">Full Name *</label>
                       <input
-                        {...register('name', { required: 'Name is required' })}
+                        id="enquiry-name"
+                        {...register('name', { required: 'Full Name is required' })}
+                        type="text"
                         placeholder="Your full name"
-                        className={errors.name ? 'error' : ''}
+                        autoComplete="name"
+                        required
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "enquiry-name-error" : undefined}
                       />
-                      {errors.name && <span className="form-error">{errors.name.message}</span>}
+                      {errors.name && <span id="enquiry-name-error" className="form-error">{errors.name.message}</span>}
                     </div>
                     <div className="contact-form__field">
-                      <label>Company Name</label>
-                      <input {...register('company')} placeholder="Your company" />
+                      <label htmlFor="enquiry-company">Company Name</label>
+                      <input
+                        id="enquiry-company"
+                        {...register('company')}
+                        type="text"
+                        placeholder="Your company"
+                        autoComplete="organization"
+                      />
                     </div>
                   </div>
                   <div className="contact-form__row">
                     <div className="contact-form__field">
-                      <label>Email Address *</label>
+                      <label htmlFor="enquiry-email">Email Address *</label>
                       <input
+                        id="enquiry-email"
+                        {...register('email', { required: 'Email Address is required' })}
                         type="email"
-                        {...register('email', { required: 'Email is required' })}
                         placeholder="you@company.com"
-                        className={errors.email ? 'error' : ''}
+                        autoComplete="email"
+                        required
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "enquiry-email-error" : undefined}
                       />
-                      {errors.email && <span className="form-error">{errors.email.message}</span>}
+                      {errors.email && <span id="enquiry-email-error" className="form-error">{errors.email.message}</span>}
                     </div>
                     <div className="contact-form__field">
-                      <label>Phone / WhatsApp</label>
-                      <input {...register('phone')} placeholder="+1 234 567 890" />
+                      <label htmlFor="enquiry-phone">Phone Number *</label>
+                      <input
+                        id="enquiry-phone"
+                        {...register('phone', { required: 'Phone Number is required' })}
+                        type="tel"
+                        placeholder="+1 234 567 890"
+                        autoComplete="tel"
+                        required
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby={errors.phone ? "enquiry-phone-error" : undefined}
+                      />
+                      {errors.phone && <span id="enquiry-phone-error" className="form-error">{errors.phone.message}</span>}
+                    </div>
+                  </div>
+                  <div className="contact-form__row">
+                    <div className="contact-form__field">
+                      <label htmlFor="enquiry-country">Country *</label>
+                      <input
+                        id="enquiry-country"
+                        {...register('country', { required: 'Country is required' })}
+                        type="text"
+                        placeholder="Your country"
+                        autoComplete="country-name"
+                        required
+                        aria-invalid={Boolean(errors.country)}
+                        aria-describedby={errors.country ? "enquiry-country-error" : undefined}
+                      />
+                      {errors.country && <span id="enquiry-country-error" className="form-error">{errors.country.message}</span>}
+                    </div>
+                    <div className="contact-form__field">
+                      <label htmlFor="enquiry-productCategory">Product Category *</label>
+                      <select
+                        id="enquiry-productCategory"
+                        {...register('productCategory', { required: 'Product Category is required' })}
+                        required
+                        aria-invalid={Boolean(errors.productCategory)}
+                        aria-describedby={errors.productCategory ? "enquiry-productCategory-error" : undefined}
+                      >
+                        <option value="">Select a product category</option>
+                        {exportCatalogue.map(({ id, name }) => <option key={id} value={name}>{name}</option>)}
+                        <option>Other</option>
+                      </select>
+                      {errors.productCategory && <span id="enquiry-productCategory-error" className="form-error">{errors.productCategory.message}</span>}
                     </div>
                   </div>
                   <div className="contact-form__field">
-                    <label>Country / Location</label>
-                    <input {...register('country')} placeholder="Your country" />
-                  </div>
-                  <div className="contact-form__field">
-                    <label>Inquiry Type</label>
-                    <select {...register('type')}>
-                      <option value="">Select inquiry type</option>
-                      <option>Bulk Product Sourcing</option>
-                      <option>Private Labelling</option>
-                      <option>Export Partnership</option>
-                      <option>Distribution Agreement</option>
-                      <option>Sample Request</option>
-                      <option>General Inquiry</option>
-                    </select>
-                  </div>
-                  <div className="contact-form__field">
-                    <label>Message *</label>
-                    <textarea
-                      {...register('message', { required: 'Message is required' })}
-                      rows={5}
-                      placeholder="Tell us about your requirements, products of interest, quantities, and target markets..."
-                      className={errors.message ? 'error' : ''}
+                    <label htmlFor="enquiry-quantity">Required Quantity</label>
+                    <input
+                      id="enquiry-quantity"
+                      {...register('quantity')}
+                      type="text"
+                      placeholder="e.g., 10 MT or 1 container"
                     />
-                    {errors.message && <span className="form-error">{errors.message.message}</span>}
                   </div>
-                  <button type="submit" className="btn btn-gold btn-lg" style={{ width: '100%', justifyContent: 'center' }}>
-                    Open Email Draft <Send size={18} />
+                  <div className="contact-form__field">
+                    <label htmlFor="enquiry-message">Message / Specific Requirement *</label>
+                    <textarea
+                      id="enquiry-message"
+                      {...register('message', { required: 'Message / Specific Requirement is required' })}
+                      placeholder="Tell us what you need"
+                      required
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "enquiry-message-error" : undefined}
+                      rows={5}
+                    />
+                    {errors.message && <span id="enquiry-message-error" className="form-error">{errors.message.message}</span>}
+                  </div>
+                  <div hidden>
+                    <input {...register('_gotcha')} tabIndex={-1} autoComplete="off" />
+                  </div>
+                  <button type="submit" className="btn btn-gold btn-lg contact-form__submit" disabled={isSubmitting}>
+                    {isSubmitting ? 'Sending…' : 'Submit Enquiry'} <ArrowRight size={18} aria-hidden="true" />
                   </button>
+                  {submission && (
+                    <p className={submission.ok ? undefined : 'form-error'} role={submission.ok ? 'status' : 'alert'}>
+                      {submission.message}
+                    </p>
+                  )}
                 </form>
               </div>
             </ScrollReveal>

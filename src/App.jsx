@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -25,7 +25,8 @@ function App() {
           <Route path="/dates" element={<DatesPage />} />
           <Route path="/brands" element={<BrandsPage />} />
           <Route path="/export" element={<ExportPage />} />
-          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/contact-us" element={<ContactPage />} />
+          <Route path="/contact" element={<Navigate to={{ pathname: "/contact-us", search: location.search, hash: location.hash }} replace />} />
         </Routes>
       </AnimatePresence>
       <Footer />

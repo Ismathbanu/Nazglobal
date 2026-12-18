@@ -85,7 +85,7 @@ export default function HomePage() {
           </p>
           <div className="hero__actions">
             <Link to="/products" className="btn btn-primary">Explore Products <ArrowRight size={16} /></Link>
-            <Link to="/contact#contact-form" className="btn btn-outline"><MessageCircle size={16} /> Get Quote</Link>
+            <Link to="/contact-us#contact-form" className="btn btn-outline"><MessageCircle size={16} /> Get Quote</Link>
           </div>
         </div>
       </section>
@@ -307,7 +307,7 @@ export default function HomePage() {
               <h2 id="home-cta-title">Ready to Partner with <span>NAZ Global?</span></h2>
               <p>Whether you need premium products, private labelling or complete export solutions, our team is here to support your global business.</p>
             </div>
-            <Link to="/contact#contact-form" className="btn btn-primary">Get a Free Quote <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link to="/contact-us#contact-form" className="btn btn-primary">Get a Free Quote <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

@@ -103,7 +103,7 @@ export default function ServicesPage() {
                   </div>
                 ))}
               </div>
-              <Link to="/contact#contact-form" className="btn btn-primary">Start Private Label Inquiry <ArrowRight size={16} /></Link>
+              <Link to="/contact-us#contact-form" className="btn btn-primary">Start Private Label Inquiry <ArrowRight size={16} /></Link>
             </ScrollReveal>
             <ScrollReveal delay={0.2}>
               <div className="services-split__visual">
@@ -222,7 +222,7 @@ export default function ServicesPage() {
                 Whether you need private labelling, bulk supply, or complete export solutions — our team is ready to help you scale globally.
               </p>
               <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-                <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Get Free Consultation</Link>
+                <Link to="/contact-us#contact-form" className="btn btn-gold btn-lg">Get Free Consultation</Link>
                 <Link to="/products" className="btn btn-outline btn-lg">View Products</Link>
               </div>
             </div>

@@ -12,7 +12,7 @@ const quickLinks = [
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Global Export', to: '/export' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'Contact Us', to: '/contact-us' },
 ].filter(link => isPageVisible(link.to))
 
 export default function Footer() {

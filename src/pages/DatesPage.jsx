@@ -220,7 +220,7 @@ export default function DatesPage() {
                     </div>
 
                     <div className="date-variety-card__footer">
-                      <Link to="/contact#contact-form" className="date-variety-card__btn">
+                      <Link to="/contact-us#contact-form" className="date-variety-card__btn">
                         Request Variety <ArrowRight size={16} />
                       </Link>
                     </div>
@@ -268,7 +268,7 @@ export default function DatesPage() {
                 <div className="pack-1kg-card__content">
                   <h3 className="pack-1kg-card__name">{pack.name}</h3>
                   <p className="pack-1kg-card__desc">{pack.desc}</p>
-                  <Link to="/contact#contact-form" className="pack-1kg-card__btn">
+                  <Link to="/contact-us#contact-form" className="pack-1kg-card__btn">
                     View Details
                   </Link>
                 </div>
@@ -337,7 +337,7 @@ export default function DatesPage() {
                 </div>
               </div>
             </div>
-            <Link to="/contact#contact-form" className="mazafati-cta-btn">
+            <Link to="/contact-us#contact-form" className="mazafati-cta-btn">
               Enquire Now
               <span className="mazafati-cta-btn__arrow">
                 <ArrowRight size={16} />
@@ -413,7 +413,7 @@ export default function DatesPage() {
                 Get competitive pricing, free samples, and complete export support. Our dates specialists are ready to serve you.
               </p>
               <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', position: 'relative', zIndex: 2 }}>
-                <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Request Free Samples</Link>
+                <Link to="/contact-us#contact-form" className="btn btn-gold btn-lg">Request Free Samples</Link>
                 {isPageVisible('/services') && <Link to="/services" className="btn btn-outline btn-lg">Our Services</Link>}
               </div>
             </div>

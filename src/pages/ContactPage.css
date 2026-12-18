@@ -66,14 +66,18 @@
   box-shadow: 0 0 0 3px rgba(27, 107, 58, 0.10);
 }
 
-.contact-form input.error,
-.contact-form textarea.error {
+.contact-form [aria-invalid="true"] {
   border-color: #e74c3c;
 }
 
 .contact-form textarea {
   resize: vertical;
-  min-height: 115px;
+  min-height: 140px;
+}
+
+.contact-form__submit {
+  width: 100%;
+  justify-content: center;
 }
 
 .form-error {

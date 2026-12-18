@@ -261,7 +261,7 @@ export default function AboutPage() {
               We work with importers, wholesalers, distributors and retailers across 25+ countries.
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
-              <Link to="/contact#contact-form" className="btn btn-gold btn-lg">Get a Quote</Link>
+              <Link to="/contact-us#contact-form" className="btn btn-gold btn-lg">Get a Quote</Link>
               <Link to="/products" className="btn btn-outline btn-lg">View Products</Link>
             </div>
           </ScrollReveal>
